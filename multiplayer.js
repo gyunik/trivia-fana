@@ -1,5 +1,5 @@
 // ==========================================================================
-// CARRERA DEL SABER - MÓDULO MULTIJUGADOR ONLINE (FASE 2: FIREBASE REALTIME)
+// DESAFÍO POP - MÓDULO MULTIJUGADOR ONLINE (FIREBASE REALTIME DATABASE)
 // ==========================================================================
 
 class MultiplayerManager {
@@ -11,7 +11,9 @@ class MultiplayerManager {
         this.isHost = false;
         this.playerName = 'Cami';
         this.playerAvatar = '🐬';
-        this.selectedGrade = 6;
+        this.selectedTopics = (typeof DEFAULT_SELECTED_TOPICS !== 'undefined')
+            ? [...DEFAULT_SELECTED_TOPICS]
+            : ['futbol', 'f1', 'musica', 'cine', 'gaming'];
         this.targetPlayers = 2;
         this.playersInRoom = [];
         this.roomRef = null;
@@ -22,6 +24,7 @@ class MultiplayerManager {
 
         this.initDOM();
         this.bindEvents();
+        this.renderOnlineTopicsGrid();
         this.checkURLParams();
         this.loadStoredFirebaseConfig();
     }
@@ -43,6 +46,9 @@ class MultiplayerManager {
         // Host Inputs
         this.hostNameInput = document.getElementById('host-player-name');
         this.hostAvatarSelector = document.getElementById('host-avatar-selector');
+        this.onlineTopicsGrid = document.getElementById('online-topics-grid');
+        this.onlineTopicsCounter = document.getElementById('online-topics-counter');
+        this.btnOnlineRandomTopics = document.getElementById('btn-online-random-topics');
         this.btnDoCreateRoom = document.getElementById('btn-do-create-room');
 
         // Guest Inputs
@@ -57,7 +63,7 @@ class MultiplayerManager {
         this.copyBtnText = document.getElementById('copy-btn-text');
         this.btnShareWhatsApp = document.getElementById('btn-share-whatsapp');
         this.waitingCount = document.getElementById('waiting-count');
-        this.waitingGradeBadge = document.getElementById('waiting-grade-badge');
+        this.waitingTopicsBadges = document.getElementById('waiting-topics-badges');
         this.waitingPlayersGrid = document.getElementById('waiting-players-grid');
         this.btnStartOnlineGame = document.getElementById('btn-start-online-game');
         this.btnLeaveRoom = document.getElementById('btn-leave-room');
@@ -119,19 +125,10 @@ class MultiplayerManager {
             });
         }
 
-        // 5. Grado Online
-        document.querySelectorAll('.online-grade-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.online-grade-btn').forEach(b => {
-                    b.classList.remove('active', 'border-2', 'border-indigo-600', 'bg-indigo-50', 'text-indigo-700', 'font-black', 'shadow-xs');
-                    b.classList.add('border', 'border-slate-200', 'bg-white', 'text-slate-700', 'font-bold');
-                });
-                btn.classList.add('active', 'border-2', 'border-indigo-600', 'bg-indigo-50', 'text-indigo-700', 'font-black', 'shadow-xs');
-                btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700', 'font-bold');
-                const raw = btn.dataset.grade;
-                this.selectedGrade = (raw.startsWith('english') || raw.startsWith('gogetter')) ? raw : parseInt(raw);
-            });
-        });
+        // 5. Botón "Al azar" para las 5 temáticas online
+        if (this.btnOnlineRandomTopics) {
+            this.btnOnlineRandomTopics.addEventListener('click', () => this.randomizeOnlineTopics());
+        }
 
         // 5b. Cantidad de Participantes Online (2, 3 o 4)
         document.querySelectorAll('.online-count-btn').forEach(btn => {
@@ -373,10 +370,102 @@ class MultiplayerManager {
         return words[Math.floor(Math.random() * words.length)];
     }
 
+    toggleOnlineTopic(topicId) {
+        const idx = this.selectedTopics.indexOf(topicId);
+        if (idx !== -1) {
+            this.selectedTopics.splice(idx, 1);
+            if (window.game && window.game.audio) window.game.audio.playClack(260, 0.03);
+        } else {
+            if (this.selectedTopics.length >= 5) {
+                if (this.onlineTopicsCounter) {
+                    this.onlineTopicsCounter.classList.add('animate-bounce');
+                    setTimeout(() => this.onlineTopicsCounter.classList.remove('animate-bounce'), 500);
+                }
+                return;
+            }
+            this.selectedTopics.push(topicId);
+            if (window.game && window.game.audio) window.game.audio.playClack(420, 0.035);
+        }
+        this.renderOnlineTopicsGrid();
+    }
+
+    randomizeOnlineTopics() {
+        if (typeof TOPICS_LIST === 'undefined') return;
+        const pool = [...TOPICS_LIST].map(t => t.id);
+        for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        this.selectedTopics = pool.slice(0, 5);
+        if (window.game && window.game.audio) window.game.audio.playDingSuccess();
+        this.renderOnlineTopicsGrid();
+    }
+
+    renderOnlineTopicsGrid() {
+        if (!this.onlineTopicsGrid || typeof TOPICS_LIST === 'undefined') return;
+
+        const count = this.selectedTopics.length;
+        const isReady = count === 5;
+
+        this.onlineTopicsGrid.innerHTML = '';
+        TOPICS_LIST.forEach(topic => {
+            const selected = this.selectedTopics.includes(topic.id);
+            const isMaxedOut = !selected && count >= 5;
+
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.dataset.topicId = topic.id;
+            card.style.setProperty('--topic-neon', topic.neonHex);
+            card.style.setProperty('--topic-glow', `${topic.neonHex}88`);
+            card.className = `topic-card ${selected ? 'is-selected' : ''} ${isMaxedOut ? 'opacity-50 hover:opacity-80' : ''} rounded-xl p-2.5 text-left relative cursor-pointer flex flex-col justify-between gap-1.5 select-none`;
+
+            card.innerHTML = `
+                <div class="flex items-center justify-between gap-1">
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center text-lg shadow-inner shrink-0" style="background: linear-gradient(135deg, ${topic.gradientFrom}, ${topic.gradientTo});">
+                        ${topic.emoji}
+                    </span>
+                    <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black transition-all shrink-0 ${selected ? 'text-slate-950 shadow-sm' : 'bg-slate-800 text-slate-500 border border-slate-700'}" style="${selected ? `background:${topic.neonHex};` : ''}">
+                        ${selected ? '✓' : '+'}
+                    </span>
+                </div>
+                <span class="font-black text-[11px] text-white leading-tight line-clamp-2">${topic.name}</span>
+            `;
+
+            card.addEventListener('click', () => this.toggleOnlineTopic(topic.id));
+            this.onlineTopicsGrid.appendChild(card);
+        });
+
+        if (this.onlineTopicsCounter) {
+            this.onlineTopicsCounter.textContent = `Seleccionadas: ${count} / 5`;
+            this.onlineTopicsCounter.className = isReady
+                ? 'text-[11px] font-black px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
+                : 'text-[11px] font-black px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40';
+        }
+
+        if (this.btnDoCreateRoom) {
+            this.btnDoCreateRoom.disabled = !isReady;
+            if (isReady) {
+                this.btnDoCreateRoom.classList.remove('opacity-50', 'cursor-not-allowed', 'grayscale');
+                this.btnDoCreateRoom.classList.add('cursor-pointer');
+                this.btnDoCreateRoom.innerHTML = '<span>✨</span><span>Crear Sala y Obtener Código</span>';
+            } else {
+                this.btnDoCreateRoom.classList.add('opacity-50', 'cursor-not-allowed', 'grayscale');
+                this.btnDoCreateRoom.classList.remove('cursor-pointer');
+                const missing = 5 - count;
+                this.btnDoCreateRoom.innerHTML = `<span>🎯</span><span>Elegí ${missing} temática${missing === 1 ? '' : 's'} más (${count}/5)</span>`;
+            }
+        }
+    }
+
     // =========================================================================
     // CREAR SALA (HOST)
     // =========================================================================
     async handleCreateRoom() {
+        if (this.selectedTopics.length !== 5) {
+            alert('Por favor seleccioná exactamente 5 temáticas antes de crear la sala.');
+            return;
+        }
+
         const name = this.hostNameInput ? this.hostNameInput.value.trim() || 'Cami' : 'Cami';
         this.playerName = name;
         this.isHost = true;
@@ -390,7 +479,7 @@ class MultiplayerManager {
                 
                 const roomData = {
                     code: this.roomCode,
-                    grade: this.selectedGrade,
+                    topics: [...this.selectedTopics],
                     targetPlayers: this.targetPlayers || 2,
                     hostId: this.myPlayerId,
                     status: 'waiting',
@@ -477,7 +566,11 @@ class MultiplayerManager {
                     return;
                 }
 
-                this.selectedGrade = room.grade || 6;
+                if (Array.isArray(room.topics) && room.topics.length === 5) {
+                    this.selectedTopics = [...room.topics];
+                } else if (typeof DEFAULT_SELECTED_TOPICS !== 'undefined') {
+                    this.selectedTopics = [...DEFAULT_SELECTED_TOPICS];
+                }
 
                 // Agregar jugador a la sala
                 const playerData = {
@@ -560,7 +653,9 @@ class MultiplayerManager {
             } else {
                 this.playersInRoom = [];
             }
-            this.selectedGrade = room.grade || 6;
+            if (Array.isArray(room.topics) && room.topics.length === 5) {
+                this.selectedTopics = [...room.topics];
+            }
             this.updateWaitingRoomUI();
 
             // 2. Si el estado cambia a 'playing', iniciar el juego en todas las pantallas
@@ -673,12 +768,15 @@ class MultiplayerManager {
         }));
 
         window.game.currentPlayerIndex = 0;
-        window.game.grade = this.selectedGrade;
         window.game.isOnline = true;
         window.game.myPlayerId = this.myPlayerId;
         window.game.onlineManager = this;
 
-        window.game.updateGradeLabels();
+        const roomTopics = (room && Array.isArray(room.topics) && room.topics.length === 5)
+            ? room.topics
+            : this.selectedTopics;
+        window.game.setSelectedTopics(roomTopics);
+
         window.game.renderScoreboard();
         window.game.updateTurnDisplay();
         window.game.updatePawnPositions();
@@ -864,7 +962,7 @@ class MultiplayerManager {
                 }
                 const status = document.getElementById('spectator-hud-status');
                 if (status) {
-                    status.innerHTML = `<span class="flex items-center gap-1.5 font-black text-indigo-700"><span>🃏</span> <span>¡${gameState.activePlayerName} cayó en COMODÍN y está eligiendo materia...!</span></span>`;
+                    status.innerHTML = `<span class="flex items-center gap-1.5 font-black text-indigo-700"><span>🃏</span> <span>¡${gameState.activePlayerName} cayó en COMODÍN y está eligiendo temática...!</span></span>`;
                 }
             }
         }
@@ -932,43 +1030,22 @@ class MultiplayerManager {
         }
     }
 
-    getGradeDisplayName(grade = this.selectedGrade) {
-        if (grade === 'english1' || grade === 'gogetter1') return 'Inglés · Nivel 1';
-        if (grade === 'english2' || grade === 'gogetter2') return 'Inglés · Nivel 2';
-        if (grade === 'english3' || grade === 'gogetter3') return 'Inglés · Nivel 3';
-        if (grade === 'english4' || grade === 'gogetter4') return 'Inglés · Nivel 4';
-        return `${grade}.° Grado`;
-    }
-
     updateWaitingRoomUI() {
         if (this.displayRoomCode) this.displayRoomCode.textContent = this.roomCode;
         if (this.waitingCount) this.waitingCount.textContent = this.playersInRoom.length;
-        if (this.waitingGradeBadge) {
-            const isEnglish = typeof this.selectedGrade === 'string' && (this.selectedGrade.startsWith('english') || this.selectedGrade.startsWith('gogetter'));
-            const displayName = this.getGradeDisplayName();
-            if (isEnglish) {
-                this.waitingGradeBadge.innerHTML = `
-                    <span class="inline-flex items-center gap-1.5">
-                        <svg class="w-3.5 h-2 rounded-xs shadow-2xs overflow-hidden inline-block shrink-0" viewBox="0 0 60 36">
-                            <rect width="60" height="36" fill="#012169"/>
-                            <path d="M0 0 L60 36 M60 0 L0 36" stroke="#ffffff" stroke-width="6"/>
-                            <path d="M0 0 L60 36 M60 0 L0 36" stroke="#C8102E" stroke-width="3.5"/>
-                            <path d="M30 0 v36 M0 18 h60" stroke="#ffffff" stroke-width="10"/>
-                            <path d="M30 0 v36 M0 18 h60" stroke="#C8102E" stroke-width="6"/>
-                        </svg>
-                        <span>${displayName}</span>
-                    </span>
-                `;
-            } else {
-                this.waitingGradeBadge.textContent = displayName;
-            }
+        if (this.waitingTopicsBadges && typeof TOPICS_CATALOG !== 'undefined') {
+            this.waitingTopicsBadges.innerHTML = this.selectedTopics.map(id => {
+                const t = TOPICS_CATALOG[id];
+                if (!t) return '';
+                return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black text-white shadow-2xs" style="background: linear-gradient(135deg, ${t.gradientFrom}, ${t.gradientTo});" title="${t.name}"><span>${t.emoji}</span><span>${t.short}</span></span>`;
+            }).join('');
         }
 
         // Update WhatsApp link
         if (this.btnShareWhatsApp) {
             const currentURL = window.location.origin + window.location.pathname;
             const inviteURL = `${currentURL}?sala=${this.roomCode}`;
-            const msg = encodeURIComponent(`¡Hola! Te invito a jugar a Carrera del Saber 🎓\nUnite desde este link: ${inviteURL}\nO ingresá el código de sala: ${this.roomCode}`);
+            const msg = encodeURIComponent(`¡Hola! Te invito a jugar a Desafío Pop ⚡🎲\nUnite desde este link: ${inviteURL}\nO ingresá el código de sala: ${this.roomCode}`);
             this.btnShareWhatsApp.href = `https://api.whatsapp.com/send?text=${msg}`;
         }
 

@@ -1,11 +1,11 @@
 {
-  "name": "Carrera del Saber",
-  "short_name": "Carrera Saber",
-  "description": "Desafío interactivo de preguntas y respuestas",
+  "name": "Desafío Pop",
+  "short_name": "Desafío Pop",
+  "description": "Juego interactivo de trivia con 10 temáticas populares de entretenimiento, tablero 3D y multijugador online",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F0F4FC",
-  "theme_color": "#2563EB",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
   "icons": [
     {
       "src": "icon-192.png",

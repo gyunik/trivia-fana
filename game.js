@@ -248,534 +248,45 @@ class ConfettiCannon {
     }
 }
 
-// --- METADATOS DE CASILLEROS (1 AL 28 EN ORDEN DE PISTA) ---
+// --- METADATOS DE CASILLEROS (1 AL 26 EN ORDEN DE PISTA, MAPEADOS A 5 SLOTS DINÁMICOS) ---
 const TILES_METADATA = [
-    { id: 1, cat: 'matematica', label: 'Matemática', icon: '📐', star: false },
-    { id: 2, cat: 'lengua', label: 'Lengua', icon: '📖', star: false },
-    { id: 3, cat: 'matematica', label: 'Matemática', icon: '📐', star: true },
-    { id: 4, cat: 'sociales', label: 'Ciencias Sociales', icon: '🌍', star: false },
-    { id: 5, cat: 'comodin', label: 'Comodín', icon: '🃏', star: false },
-    { id: 6, cat: 'matematica', label: 'Matemática', icon: '📐', star: false },
-    { id: 7, cat: 'lengua', label: 'Lengua', icon: '📖', star: false },
-    { id: 8, cat: 'naturales', label: 'Ciencias Naturales', icon: '🌿', star: false },
-    { id: 9, cat: 'lengua', label: 'Lengua', icon: '👑', star: true },
-    { id: 10, cat: 'lengua', label: 'Lengua', icon: '📖', star: false },
-    { id: 11, cat: 'matematica', label: 'Matemática', icon: '📐', star: false },
-    { id: 12, cat: 'ingenio', label: 'Ingenio y Cultura', icon: '💡', star: false },
-    { id: 13, cat: 'naturales', label: 'Ciencias Naturales', icon: '🌿', star: false },
-    { id: 14, cat: 'naturales', label: 'Ciencias Naturales', icon: '🌿', star: false },
-    { id: 15, cat: 'matematica', label: 'Matemática', icon: '📐', star: false },
-    { id: 16, cat: 'sociales', label: 'Ciencias Sociales', icon: '🌍', star: false },
-    { id: 17, cat: 'matematica', label: 'Matemática', icon: '📐', star: true },
-    { id: 18, cat: 'comodin', label: 'Comodín', icon: '🃏', star: false },
-    { id: 19, cat: 'lengua', label: 'Lengua', icon: '📖', star: false },
-    { id: 20, cat: 'ingenio', label: 'Ingenio y Cultura', icon: '💡', star: false },
-    { id: 21, cat: 'ingenio', label: 'Ingenio y Cultura', icon: '💡', star: false },
-    { id: 22, cat: 'lengua', label: 'Lengua', icon: '📖', star: false },
-    { id: 23, cat: 'sociales', label: 'Ciencias Sociales', icon: '🌍', star: false },
-    { id: 24, cat: 'matematica', label: 'Matemática', icon: '📐', star: false },
-    { id: 25, cat: 'ingenio', label: 'Ingenio y Cultura', icon: '👑', star: true },
-    { id: 26, cat: 'sociales', label: 'Ciencias Sociales', icon: '🌍', star: false }
+    { id: 1,  slot: 0, cat: 'futbol',  label: 'Fútbol & Mundial',     icon: '⚽', star: false },
+    { id: 2,  slot: 1, cat: 'f1',      label: 'Fórmula 1 & Motores',  icon: '🏎️', star: false },
+    { id: 3,  slot: 0, cat: 'futbol',  label: 'Fútbol & Mundial',     icon: '⚽', star: true  },
+    { id: 4,  slot: 3, cat: 'cine',    label: 'Cine & Series',        icon: '🎬', star: false },
+    { id: 5,  slot: null, cat: 'comodin', label: 'Comodín',           icon: '🃏', star: false },
+    { id: 6,  slot: 0, cat: 'futbol',  label: 'Fútbol & Mundial',     icon: '⚽', star: false },
+    { id: 7,  slot: 1, cat: 'f1',      label: 'Fórmula 1 & Motores',  icon: '🏎️', star: false },
+    { id: 8,  slot: 2, cat: 'musica',  label: 'Música & Hits',        icon: '🎵', star: false },
+    { id: 9,  slot: 1, cat: 'f1',      label: 'Fórmula 1 & Motores',  icon: '🏎️', star: true  },
+    { id: 10, slot: 1, cat: 'f1',      label: 'Fórmula 1 & Motores',  icon: '🏎️', star: false },
+    { id: 11, slot: 0, cat: 'futbol',  label: 'Fútbol & Mundial',     icon: '⚽', star: false },
+    { id: 12, slot: 4, cat: 'gaming',  label: 'Gaming & Videojuegos', icon: '🎮', star: false },
+    { id: 13, slot: 2, cat: 'musica',  label: 'Música & Hits',        icon: '🎵', star: false },
+    { id: 14, slot: 2, cat: 'musica',  label: 'Música & Hits',        icon: '🎵', star: false },
+    { id: 15, slot: 0, cat: 'futbol',  label: 'Fútbol & Mundial',     icon: '⚽', star: false },
+    { id: 16, slot: 3, cat: 'cine',    label: 'Cine & Series',        icon: '🎬', star: false },
+    { id: 17, slot: 0, cat: 'futbol',  label: 'Fútbol & Mundial',     icon: '⚽', star: true  },
+    { id: 18, slot: null, cat: 'comodin', label: 'Comodín',           icon: '🃏', star: false },
+    { id: 19, slot: 1, cat: 'f1',      label: 'Fórmula 1 & Motores',  icon: '🏎️', star: false },
+    { id: 20, slot: 4, cat: 'gaming',  label: 'Gaming & Videojuegos', icon: '🎮', star: false },
+    { id: 21, slot: 4, cat: 'gaming',  label: 'Gaming & Videojuegos', icon: '🎮', star: false },
+    { id: 22, slot: 1, cat: 'f1',      label: 'Fórmula 1 & Motores',  icon: '🏎️', star: false },
+    { id: 23, slot: 3, cat: 'cine',    label: 'Cine & Series',        icon: '🎬', star: false },
+    { id: 24, slot: 0, cat: 'futbol',  label: 'Fútbol & Mundial',     icon: '⚽', star: false },
+    { id: 25, slot: 4, cat: 'gaming',  label: 'Gaming & Videojuegos', icon: '🎮', star: true  },
+    { id: 26, slot: 3, cat: 'cine',    label: 'Cine & Series',        icon: '🎬', star: false }
 ];
 
-// Metadatos temáticos para materias y medallas
-const SUBJECT_THEME = {
-    matematica: {
-        headerBg: '#2563eb',
-        name: 'Matemática',
-        short: 'Mat',
-        emoji: '📐',
-        icon: `<svg class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24"><path d="M12 2v3m-5 17l4-15 4 15m-7-6h6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-blue-200 text-blue-700 shadow-2xs'
-    },
-    lengua: {
-        headerBg: '#dc2626',
-        name: 'Lengua',
-        short: 'Len',
-        emoji: '📖',
-        icon: `<svg class="w-4 h-4 text-rose-500" fill="none" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-rose-200 text-rose-600 shadow-2xs'
-    },
-    naturales: {
-        headerBg: '#16a34a',
-        name: 'Ciencias Naturales',
-        short: 'Nat',
-        emoji: '🌿',
-        icon: `<svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24"><path d="M10 2h4m-3 0v6l-5 9.5A2 2 0 0 0 7.7 21h8.6a2 2 0 0 0 1.7-3.5L13 8V2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-emerald-200 text-emerald-700 shadow-2xs'
-    },
-    sociales: {
-        headerBg: '#ea580c',
-        name: 'Ciencias Sociales',
-        short: 'Soc',
-        emoji: '🌍',
-        icon: `<svg class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle><path d="M12 18v3m-4 0h8" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-amber-200 text-amber-700 shadow-2xs'
-    },
-    ingenio: {
-        headerBg: '#9333ea',
-        name: 'Ingenio y Cultura',
-        short: 'Ing',
-        emoji: '💡',
-        icon: `<svg class="w-4 h-4 text-purple-600" fill="none" viewBox="0 0 24 24"><path d="M9 18h6m-4 3h2m-4-10a5 5 0 1 1 8 4c-.7.6-1.5 1.5-1.5 3h-5c0-1.5-.8-2.4-1.5-3a4.98 4.98 0 0 1 0-4z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-purple-200 text-purple-700 shadow-2xs'
-    },
-    comodin: {
-        headerBg: '#6366f1',
-        name: 'Comodín',
-        short: 'Com',
-        emoji: '🃏',
-        icon: `<span class="text-base">🃏</span>`,
-        activeRing: 'bg-gradient-to-b from-purple-50 to-indigo-100 ring-1.5 ring-indigo-400 text-indigo-700 shadow-2xs'
-    }
-};
-
-const SUBJECT_THEME_ENGLISH1 = {
-    matematica: {
-        headerBg: '#2563eb',
-        name: 'To Be & Pronouns',
-        short: 'Be',
-        emoji: '⏱️',
-        subtitle: 'To Be, Have Got & Can',
-        icon: `<svg class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-blue-200 text-blue-700 shadow-2xs'
-    },
-    lengua: {
-        headerBg: '#dc2626',
-        name: 'Vocabulary & Words',
-        short: 'Voc',
-        emoji: '🎒',
-        subtitle: 'Numbers, Colours & Family',
-        icon: `<svg class="w-4 h-4 text-rose-500" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-rose-200 text-rose-600 shadow-2xs'
-    },
-    naturales: {
-        headerBg: '#16a34a',
-        name: 'Animals & Food',
-        short: 'Ani',
-        emoji: '🍏',
-        subtitle: 'Pets, Wild Animals & Food',
-        icon: `<svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-emerald-200 text-emerald-700 shadow-2xs'
-    },
-    sociales: {
-        headerBg: '#ea580c',
-        name: 'Daily Life & House',
-        short: 'Day',
-        emoji: '🏠',
-        subtitle: 'Rooms, Clothes & Days',
-        icon: `<svg class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-amber-200 text-amber-700 shadow-2xs'
-    },
-    ingenio: {
-        headerBg: '#9333ea',
-        name: 'Puzzles & Riddles',
-        short: 'Puz',
-        emoji: '🧩',
-        subtitle: 'Odd One Out & Riddles',
-        icon: `<svg class="w-4 h-4 text-purple-600" fill="none" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-purple-200 text-purple-700 shadow-2xs'
-    },
-    comodin: {
-        headerBg: '#6366f1',
-        name: 'Comodín',
-        short: 'Com',
-        emoji: '🃏',
-        icon: `<span class="text-base">🃏</span>`,
-        activeRing: 'bg-gradient-to-b from-purple-50 to-indigo-100 ring-1.5 ring-indigo-400 text-indigo-700 shadow-2xs'
-    }
-};
-
-const SUBJECT_THEME_ENGLISH2 = {
-    matematica: {
-        headerBg: '#2563eb',
-        name: 'Past Simple & Time',
-        short: 'Pas',
-        emoji: '⏱️',
-        subtitle: 'Was/Were & Past Verbs',
-        icon: `<svg class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-blue-200 text-blue-700 shadow-2xs'
-    },
-    lengua: {
-        headerBg: '#dc2626',
-        name: 'Comparatives',
-        short: 'Com',
-        emoji: '🎒',
-        subtitle: 'Adjectives & Comparison',
-        icon: `<svg class="w-4 h-4 text-rose-500" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-rose-200 text-rose-600 shadow-2xs'
-    },
-    naturales: {
-        headerBg: '#16a34a',
-        name: 'Health & Nature',
-        short: 'Nat',
-        emoji: '🌿',
-        subtitle: 'Body, Habitats & Weather',
-        icon: `<svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-emerald-200 text-emerald-700 shadow-2xs'
-    },
-    sociales: {
-        headerBg: '#ea580c',
-        name: 'Town & Places',
-        short: 'Plc',
-        emoji: '🏙️',
-        subtitle: 'Places, Jobs & Transport',
-        icon: `<svg class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-amber-200 text-amber-700 shadow-2xs'
-    },
-    ingenio: {
-        headerBg: '#9333ea',
-        name: 'Puzzles & Logic',
-        short: 'Puz',
-        emoji: '🧩',
-        subtitle: 'Prepositions, Opposites & Riddles',
-        icon: `<svg class="w-4 h-4 text-purple-600" fill="none" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-purple-200 text-purple-700 shadow-2xs'
-    },
-    comodin: {
-        headerBg: '#6366f1',
-        name: 'Comodín',
-        short: 'Com',
-        emoji: '🃏',
-        icon: `<span class="text-base">🃏</span>`,
-        activeRing: 'bg-gradient-to-b from-purple-50 to-indigo-100 ring-1.5 ring-indigo-400 text-indigo-700 shadow-2xs'
-    }
-};
-
-const SUBJECT_THEME_ENGLISH3 = {
-    matematica: {
-        headerBg: '#2563eb',
-        name: 'Past & Continuous',
-        short: 'Ten',
-        emoji: '⏱️',
-        subtitle: 'Past Continuous & Past Simple',
-        icon: `<svg class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-blue-200 text-blue-700 shadow-2xs'
-    },
-    lengua: {
-        headerBg: '#dc2626',
-        name: 'Present Perfect',
-        short: 'Per',
-        emoji: '🎒',
-        subtitle: 'Experiences & Result',
-        icon: `<svg class="w-4 h-4 text-rose-500" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-rose-200 text-rose-600 shadow-2xs'
-    },
-    naturales: {
-        headerBg: '#16a34a',
-        name: 'Modals & Rules',
-        short: 'Mod',
-        emoji: '📋',
-        subtitle: 'Must, Should, Have to',
-        icon: `<svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-emerald-200 text-emerald-700 shadow-2xs'
-    },
-    sociales: {
-        headerBg: '#ea580c',
-        name: 'Future & If',
-        short: 'Fut',
-        emoji: '🔮',
-        subtitle: 'Will, Going to & First Conditional',
-        icon: `<svg class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-amber-200 text-amber-700 shadow-2xs'
-    },
-    ingenio: {
-        headerBg: '#9333ea',
-        name: 'Clauses & Words',
-        short: 'Voc',
-        emoji: '🧩',
-        subtitle: 'Relative Clauses & Phrasal Verbs',
-        icon: `<svg class="w-4 h-4 text-purple-600" fill="none" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-purple-200 text-purple-700 shadow-2xs'
-    },
-    comodin: {
-        headerBg: '#6366f1',
-        name: 'Comodín',
-        short: 'Com',
-        emoji: '🃏',
-        icon: `<span class="text-base">🃏</span>`,
-        activeRing: 'bg-gradient-to-b from-purple-50 to-indigo-100 ring-1.5 ring-indigo-400 text-indigo-700 shadow-2xs'
-    }
-};
-
-const SUBJECT_THEME_GOGETTER4 = {
-    matematica: {
-        headerBg: '#2563eb',
-        name: 'Tenses & Actions',
-        short: 'Ten',
-        emoji: '⏱️',
-        subtitle: 'Present & Past Tenses',
-        icon: `<svg class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-blue-200 text-blue-700 shadow-2xs'
-    },
-    lengua: {
-        headerBg: '#dc2626',
-        name: 'Present Perfect',
-        short: 'Per',
-        emoji: '🎒',
-        subtitle: 'Life & Experiences',
-        icon: `<svg class="w-4 h-4 text-rose-500" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-rose-200 text-rose-600 shadow-2xs'
-    },
-    naturales: {
-        headerBg: '#16a34a',
-        name: 'Modals & Rules',
-        short: 'Mod',
-        emoji: '📋',
-        subtitle: 'Must, Have to, Could',
-        icon: `<svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-emerald-200 text-emerald-700 shadow-2xs'
-    },
-    sociales: {
-        headerBg: '#ea580c',
-        name: 'Conditionals & Future',
-        short: 'Fut',
-        emoji: '🔮',
-        subtitle: 'Will, Going to & If',
-        icon: `<svg class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-amber-200 text-amber-700 shadow-2xs'
-    },
-    ingenio: {
-        headerBg: '#9333ea',
-        name: 'Clauses & Vocabulary',
-        short: 'Voc',
-        emoji: '🧩',
-        subtitle: 'Relative Clauses & Lexis',
-        icon: `<svg class="w-4 h-4 text-purple-600" fill="none" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-purple-200 text-purple-700 shadow-2xs'
-    },
-    comodin: {
-        headerBg: '#6366f1',
-        name: 'Comodín',
-        short: 'Com',
-        emoji: '🃏',
-        icon: `<span class="text-base">🃏</span>`,
-        activeRing: 'bg-gradient-to-b from-purple-50 to-indigo-100 ring-1.5 ring-indigo-400 text-indigo-700 shadow-2xs'
-    }
-};
-
-const SUBJECT_THEME_ENGLISH5 = {
-    matematica: {
-        headerBg: '#2563eb',
-        name: 'Past Perfect & Passive',
-        short: 'Pas',
-        emoji: '⏱️',
-        subtitle: 'Past Perfect & Passive Voice',
-        icon: `<svg class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-blue-200 text-blue-700 shadow-2xs'
-    },
-    lengua: {
-        headerBg: '#dc2626',
-        name: 'Second Conditional',
-        short: 'Hyp',
-        emoji: '🎒',
-        subtitle: 'Dreams, If & Hypotheticals',
-        icon: `<svg class="w-4 h-4 text-rose-500" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-rose-200 text-rose-600 shadow-2xs'
-    },
-    naturales: {
-        headerBg: '#16a34a',
-        name: 'Deduction & Modals',
-        short: 'Ded',
-        emoji: '📋',
-        subtitle: 'Must be, Might, Can’t be',
-        icon: `<svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-emerald-200 text-emerald-700 shadow-2xs'
-    },
-    sociales: {
-        headerBg: '#ea580c',
-        name: 'Future Predictions',
-        short: 'Fut',
-        emoji: '🔮',
-        subtitle: 'Future Continuous & Science',
-        icon: `<svg class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-amber-200 text-amber-700 shadow-2xs'
-    },
-    ingenio: {
-        headerBg: '#9333ea',
-        name: 'Phrasal Verbs & Vocab',
-        short: 'Phr',
-        emoji: '🧩',
-        subtitle: 'Phrasal Verbs & Word Building',
-        icon: `<svg class="w-4 h-4 text-purple-600" fill="none" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-purple-200 text-purple-700 shadow-2xs'
-    },
-    comodin: {
-        headerBg: '#6366f1',
-        name: 'Comodín',
-        short: 'Com',
-        emoji: '🃏',
-        icon: `<span class="text-base">🃏</span>`,
-        activeRing: 'bg-gradient-to-b from-purple-50 to-indigo-100 ring-1.5 ring-indigo-400 text-indigo-700 shadow-2xs'
-    }
-};
-
-const SUBJECT_THEME_ENGLISH6 = {
-    matematica: {
-        headerBg: '#2563eb',
-        name: 'Third Conditional',
-        short: 'Con',
-        emoji: '⏱️',
-        subtitle: 'Past Regrets, Wish & If Only',
-        icon: `<svg class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-blue-200 text-blue-700 shadow-2xs'
-    },
-    lengua: {
-        headerBg: '#dc2626',
-        name: 'Reported Speech',
-        short: 'Rep',
-        emoji: '🎒',
-        subtitle: 'Indirect Speech & Questions',
-        icon: `<svg class="w-4 h-4 text-rose-500" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-rose-200 text-rose-600 shadow-2xs'
-    },
-    naturales: {
-        headerBg: '#16a34a',
-        name: 'Advanced Modals',
-        short: 'Mod',
-        emoji: '📋',
-        subtitle: 'Past Modals & Speculation',
-        icon: `<svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-emerald-200 text-emerald-700 shadow-2xs'
-    },
-    sociales: {
-        headerBg: '#ea580c',
-        name: 'Global Issues',
-        short: 'Soc',
-        emoji: '🔮',
-        subtitle: 'Environment & Future Society',
-        icon: `<svg class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-amber-200 text-amber-700 shadow-2xs'
-    },
-    ingenio: {
-        headerBg: '#9333ea',
-        name: 'Verb Patterns & Idioms',
-        short: 'Pat',
-        emoji: '🧩',
-        subtitle: 'Gerund vs Infinitive & Idioms',
-        icon: `<svg class="w-4 h-4 text-purple-600" fill="none" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-purple-200 text-purple-700 shadow-2xs'
-    },
-    comodin: {
-        headerBg: '#6366f1',
-        name: 'Comodín',
-        short: 'Com',
-        emoji: '🃏',
-        icon: `<span class="text-base">🃏</span>`,
-        activeRing: 'bg-gradient-to-b from-purple-50 to-indigo-100 ring-1.5 ring-indigo-400 text-indigo-700 shadow-2xs'
-    }
-};
-
-const SUBJECT_THEME_ENGLISH7 = {
-    matematica: {
-        headerBg: '#2563eb',
-        name: 'Mixed Conditionals',
-        short: 'Mix',
-        emoji: '⏱️',
-        subtitle: 'Mixed Conditionals & Inversion',
-        icon: `<svg class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-blue-200 text-blue-700 shadow-2xs'
-    },
-    lengua: {
-        headerBg: '#dc2626',
-        name: 'Cleft & Emphasis',
-        short: 'Cle',
-        emoji: '🎒',
-        subtitle: 'Cleft Sentences & Emphasis',
-        icon: `<svg class="w-4 h-4 text-rose-500" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-rose-200 text-rose-600 shadow-2xs'
-    },
-    naturales: {
-        headerBg: '#16a34a',
-        name: 'Past Modals',
-        short: 'Mod',
-        emoji: '📋',
-        subtitle: 'Should have & Speculation',
-        icon: `<svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-emerald-200 text-emerald-700 shadow-2xs'
-    },
-    sociales: {
-        headerBg: '#ea580c',
-        name: 'Debate & Culture',
-        short: 'Deb',
-        emoji: '🔮',
-        subtitle: 'Ethics, Culture & Literature',
-        icon: `<svg class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-amber-200 text-amber-700 shadow-2xs'
-    },
-    ingenio: {
-        headerBg: '#9333ea',
-        name: 'Advanced Idioms',
-        short: 'Idi',
-        emoji: '🧩',
-        subtitle: 'Metaphors & Nuance',
-        icon: `<svg class="w-4 h-4 text-purple-600" fill="none" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-purple-200 text-purple-700 shadow-2xs'
-    },
-    comodin: {
-        headerBg: '#6366f1',
-        name: 'Comodín',
-        short: 'Com',
-        emoji: '🃏',
-        icon: `<span class="text-base">🃏</span>`,
-        activeRing: 'bg-gradient-to-b from-purple-50 to-indigo-100 ring-1.5 ring-indigo-400 text-indigo-700 shadow-2xs'
-    }
-};
-
-const SUBJECT_THEME_ENGLISH8 = {
-    matematica: {
-        headerBg: '#2563eb',
-        name: 'Subjunctive & Syntax',
-        short: 'Sub',
-        emoji: '⏱️',
-        subtitle: 'Subjunctive & Advanced Syntax',
-        icon: `<svg class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-blue-200 text-blue-700 shadow-2xs'
-    },
-    lengua: {
-        headerBg: '#dc2626',
-        name: 'Discourse & Rhetoric',
-        short: 'Dis',
-        emoji: '🎒',
-        subtitle: 'Discourse Markers & Logic',
-        icon: `<svg class="w-4 h-4 text-rose-500" fill="none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>`,
-        activeRing: 'bg-white/90 border border-rose-200 text-rose-600 shadow-2xs'
-    },
-    naturales: {
-        headerBg: '#16a34a',
-        name: 'Nuance & Precision',
-        short: 'Nua',
-        emoji: '📋',
-        subtitle: 'Formal Register & Nuance',
-        icon: `<svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-emerald-200 text-emerald-700 shadow-2xs'
-    },
-    sociales: {
-        headerBg: '#ea580c',
-        name: 'Rhetoric & Society',
-        short: 'Rhe',
-        emoji: '🔮',
-        subtitle: 'Philosophy & Global Rhetoric',
-        icon: `<svg class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-amber-200 text-amber-700 shadow-2xs'
-    },
-    ingenio: {
-        headerBg: '#9333ea',
-        name: 'C1 Collocations',
-        short: 'Col',
-        emoji: '🧩',
-        subtitle: 'Academic Collocations & Logic',
-        icon: `<svg class="w-4 h-4 text-purple-600" fill="none" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>`,
-        activeRing: 'bg-white/90 border border-purple-200 text-purple-700 shadow-2xs'
-    },
-    comodin: {
-        headerBg: '#6366f1',
-        name: 'Comodín',
-        short: 'Com',
-        emoji: '🃏',
-        icon: `<span class="text-base">🃏</span>`,
-        activeRing: 'bg-gradient-to-b from-purple-50 to-indigo-100 ring-1.5 ring-indigo-400 text-indigo-700 shadow-2xs'
-    }
+const COMODIN_THEME = {
+    id: 'comodin',
+    headerBg: '#6366f1',
+    color: '#6366f1',
+    name: 'Comodín',
+    short: 'Com',
+    emoji: '🃏',
+    subtitle: 'Elegí la temática que prefieras',
+    activeRing: 'bg-indigo-950/90 border-indigo-400 text-indigo-300'
 };
 
 // --- CATÁLOGO DE AVATARES DISPONIBLES ---
@@ -815,7 +326,9 @@ class CarreraDelSaberApp {
         this.confetti = new ConfettiCannon('confetti-canvas');
 
         // Estado de Configuración
-        this.grade = 6;
+        this.selectedTopics = (typeof DEFAULT_SELECTED_TOPICS !== 'undefined')
+            ? [...DEFAULT_SELECTED_TOPICS]
+            : ['futbol', 'f1', 'musica', 'cine', 'gaming'];
         this.mode = 'individual'; // 'individual' o 'teams'
         this.playerCount = 2;
         this.winGoal = 'badges'; // 'badges' (4) o 'fast' (2)
@@ -862,13 +375,14 @@ class CarreraDelSaberApp {
 
         this.isQuestionActive = false;
         this.bindEvents();
+        this.renderLocalTopicsGrid();
         this.renderSetupPlayers();
         this.renderDiceFace(5);
         this.updateGradeLabels();
         this.showSetupScreen();
     }
 
-    speakQuestion(text, lang = null) {
+    speakQuestion(text) {
         if (!('speechSynthesis' in window)) return;
 
         if (window.speechSynthesis.speaking) {
@@ -878,34 +392,18 @@ class CarreraDelSaberApp {
             return;
         }
 
-        // Reemplazar líneas en blanco como _______ por una pausa natural
         const cleanedText = text.replace(/_{2,}/g, ' ... ');
         const utterance = new SpeechSynthesisUtterance(cleanedText);
-
-        const isEnglish = this.isEnglishGrade() || lang === 'en';
-
         const voices = window.speechSynthesis.getVoices();
 
-        if (isEnglish) {
-            utterance.lang = 'en-GB';
-            utterance.rate = 0.88; // Velocidad pedagógica y clara para inglés
-            utterance.pitch = 1.0;
-            // Seleccionar voz en inglés británico o inglés general
-            const gbVoice = voices.find(v => v.lang === 'en-GB' || v.lang === 'en_GB') 
-                         || voices.find(v => v.lang.startsWith('en'))
-                         || null;
-            if (gbVoice) utterance.voice = gbVoice;
-        } else {
-            utterance.lang = 'es-AR';
-            utterance.rate = 0.95; // Velocidad clara y natural para español
-            utterance.pitch = 1.0;
-            // Buscar voz en español rioplatense/latinoamericano, sino cualquier voz en español
-            const esVoice = voices.find(v => v.lang === 'es-AR' || v.lang === 'es_AR')
-                         || voices.find(v => v.lang === 'es-US' || v.lang === 'es-MX' || v.lang === 'es-419')
-                         || voices.find(v => v.lang.startsWith('es'))
-                         || null;
-            if (esVoice) utterance.voice = esVoice;
-        }
+        utterance.lang = 'es-AR';
+        utterance.rate = 0.96;
+        utterance.pitch = 1.0;
+        const esVoice = voices.find(v => v.lang === 'es-AR' || v.lang === 'es_AR')
+                     || voices.find(v => v.lang === 'es-US' || v.lang === 'es-MX' || v.lang === 'es-419')
+                     || voices.find(v => v.lang.startsWith('es'))
+                     || null;
+        if (esVoice) utterance.voice = esVoice;
 
         const speakBtn = document.getElementById('btn-speak-question');
         if (speakBtn) {
@@ -921,121 +419,141 @@ class CarreraDelSaberApp {
         window.speechSynthesis.speak(utterance);
     }
 
-    getGradeDisplayName(grade = this.grade) {
-        if (grade === 'english1' || grade === 'gogetter1') return 'Inglés · Nivel 1';
-        if (grade === 'english2' || grade === 'gogetter2') return 'Inglés · Nivel 2';
-        if (grade === 'english3' || grade === 'gogetter3') return 'Inglés · Nivel 3';
-        if (grade === 'english4' || grade === 'gogetter4') return 'Inglés · Nivel 4';
-        if (grade === 'english5' || grade === 'gogetter5') return 'Inglés · Nivel 5';
-        if (grade === 'english6' || grade === 'gogetter6') return 'Inglés · Nivel 6';
-        if (grade === 'english7' || grade === 'gogetter7') return 'Inglés · Nivel 7';
-        if (grade === 'english8' || grade === 'gogetter8') return 'Inglés · Nivel 8';
-        return `${grade}.° Grado`;
-    }
-
-    isEnglishGrade(grade = this.grade) {
-        return typeof grade === 'string' && (grade.startsWith('english') || grade.startsWith('gogetter'));
-    }
-
     getSubjectTheme(catKey) {
-        if (this.isEnglishGrade()) {
-            if (this.grade === 'english1' || this.grade === 'gogetter1') {
-                return SUBJECT_THEME_ENGLISH1[catKey] || SUBJECT_THEME_GOGETTER4[catKey] || SUBJECT_THEME[catKey];
-            }
-            if (this.grade === 'english2' || this.grade === 'gogetter2') {
-                return SUBJECT_THEME_ENGLISH2[catKey] || SUBJECT_THEME_GOGETTER4[catKey] || SUBJECT_THEME[catKey];
-            }
-            if (this.grade === 'english3' || this.grade === 'gogetter3') {
-                return SUBJECT_THEME_ENGLISH3[catKey] || SUBJECT_THEME_GOGETTER4[catKey] || SUBJECT_THEME[catKey];
-            }
-            if (this.grade === 'english5' || this.grade === 'gogetter5') {
-                return SUBJECT_THEME_ENGLISH5[catKey] || SUBJECT_THEME_GOGETTER4[catKey] || SUBJECT_THEME[catKey];
-            }
-            if (this.grade === 'english6' || this.grade === 'gogetter6') {
-                return SUBJECT_THEME_ENGLISH6[catKey] || SUBJECT_THEME_GOGETTER4[catKey] || SUBJECT_THEME[catKey];
-            }
-            if (this.grade === 'english7' || this.grade === 'gogetter7') {
-                return SUBJECT_THEME_ENGLISH7[catKey] || SUBJECT_THEME_GOGETTER4[catKey] || SUBJECT_THEME[catKey];
-            }
-            if (this.grade === 'english8' || this.grade === 'gogetter8') {
-                return SUBJECT_THEME_ENGLISH8[catKey] || SUBJECT_THEME_GOGETTER4[catKey] || SUBJECT_THEME[catKey];
-            }
-            return SUBJECT_THEME_GOGETTER4[catKey] || SUBJECT_THEME[catKey];
+        if (catKey === 'comodin') return COMODIN_THEME;
+        if (typeof TOPICS_CATALOG !== 'undefined' && TOPICS_CATALOG[catKey]) {
+            const t = TOPICS_CATALOG[catKey];
+            return {
+                ...t,
+                headerBg: t.color,
+                icon: `<span class="text-base leading-none">${t.emoji}</span>`
+            };
         }
-        return SUBJECT_THEME[catKey];
+        return COMODIN_THEME;
+    }
+
+    setSelectedTopics(topicsArray) {
+        if (Array.isArray(topicsArray) && topicsArray.length === 5) {
+            const valid = topicsArray.filter(id => typeof TOPICS_CATALOG !== 'undefined' && TOPICS_CATALOG[id]);
+            if (valid.length === 5) {
+                this.selectedTopics = [...valid];
+            }
+        }
+        this.renderLocalTopicsGrid();
+        this.updateGradeLabels();
+        this.updateBoardCategoryLabels();
+    }
+
+    toggleLocalTopic(topicId) {
+        const idx = this.selectedTopics.indexOf(topicId);
+        if (idx !== -1) {
+            this.selectedTopics.splice(idx, 1);
+            this.audio.playClack(260, 0.03);
+        } else {
+            if (this.selectedTopics.length >= 5) {
+                const counter = document.getElementById('local-topics-counter');
+                if (counter) {
+                    counter.classList.add('animate-bounce');
+                    setTimeout(() => counter.classList.remove('animate-bounce'), 500);
+                }
+                return;
+            }
+            this.selectedTopics.push(topicId);
+            this.audio.playClack(420, 0.035);
+        }
+        this.renderLocalTopicsGrid();
+        this.updateGradeLabels();
+    }
+
+    randomizeLocalTopics() {
+        if (typeof TOPICS_LIST === 'undefined') return;
+        const pool = [...TOPICS_LIST].map(t => t.id);
+        for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        this.selectedTopics = pool.slice(0, 5);
+        this.audio.playDingSuccess();
+        this.renderLocalTopicsGrid();
+        this.updateGradeLabels();
+    }
+
+    renderLocalTopicsGrid() {
+        const grid = document.getElementById('local-topics-grid');
+        if (!grid || typeof TOPICS_LIST === 'undefined') return;
+
+        const count = this.selectedTopics.length;
+        const isReady = count === 5;
+
+        grid.innerHTML = '';
+        TOPICS_LIST.forEach(topic => {
+            const selected = this.selectedTopics.includes(topic.id);
+            const isMaxedOut = !selected && count >= 5;
+
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.dataset.topicId = topic.id;
+            card.style.setProperty('--topic-neon', topic.neonHex);
+            card.style.setProperty('--topic-glow', `${topic.neonHex}88`);
+            card.className = `topic-card ${selected ? 'is-selected' : ''} ${isMaxedOut ? 'opacity-50 hover:opacity-80' : ''} rounded-2xl p-3 sm:p-3.5 text-left relative cursor-pointer flex flex-col justify-between gap-2 select-none`;
+
+            card.innerHTML = `
+                <div class="flex items-start justify-between gap-2">
+                    <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-2xl shadow-inner shrink-0" style="background: linear-gradient(135deg, ${topic.gradientFrom}, ${topic.gradientTo});">
+                        ${topic.emoji}
+                    </span>
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black transition-all shrink-0 ${selected ? 'text-slate-950 shadow-md scale-105' : 'bg-slate-800 text-slate-500 border border-slate-700'}" style="${selected ? `background:${topic.neonHex};` : ''}">
+                        ${selected ? '✓' : '+'}
+                    </span>
+                </div>
+                <div class="min-w-0">
+                    <div class="font-black text-xs sm:text-sm text-white leading-tight">${topic.name}</div>
+                    <div class="text-[10px] sm:text-[11px] font-semibold text-slate-400 leading-snug mt-0.5 line-clamp-2">${topic.subtitle}</div>
+                </div>
+            `;
+
+            card.addEventListener('click', () => this.toggleLocalTopic(topic.id));
+            grid.appendChild(card);
+        });
+
+        // Actualizar contador visual interactivo: Seleccionadas: X / 5
+        const counter = document.getElementById('local-topics-counter');
+        if (counter) {
+            counter.textContent = `Seleccionadas: ${count} / 5`;
+            if (isReady) {
+                counter.className = 'text-xs font-black uppercase px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 tracking-wider shadow-xs';
+            } else {
+                counter.className = 'text-xs font-black uppercase px-3.5 py-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/50 tracking-wider shadow-xs';
+            }
+        }
+
+        // Habilitar / deshabilitar botón Comenzar según exactamente 5 temáticas
+        const startBtn = document.getElementById('btn-start-game');
+        const startLabel = document.getElementById('btn-start-game-label');
+        const startHint = document.getElementById('start-game-hint');
+        if (startBtn) {
+            startBtn.disabled = !isReady;
+            if (isReady) {
+                startBtn.classList.remove('opacity-50', 'cursor-not-allowed', 'grayscale');
+                startBtn.classList.add('cursor-pointer', 'hover:scale-[1.01]');
+                if (startLabel) startLabel.textContent = '¡Comenzar el Desafío!';
+                if (startHint) startHint.textContent = 'Tablero oficial de 26 casilleros con tus 5 temáticas populares listas para jugar.';
+            } else {
+                startBtn.classList.add('opacity-50', 'cursor-not-allowed', 'grayscale');
+                startBtn.classList.remove('cursor-pointer', 'hover:scale-[1.01]');
+                const missing = 5 - count;
+                if (startLabel) startLabel.textContent = `Elegí ${missing} temática${missing === 1 ? '' : 's'} más (${count}/5)`;
+                if (startHint) startHint.textContent = 'Seleccioná exactamente 5 temáticas arriba para habilitar el tablero.';
+            }
+        }
     }
 
     bindEvents() {
-        // Controles de Carrusel (Primaria e Inglés)
-        const primaryGroup = document.getElementById('primary-grade-group');
-        const englishGroup = document.getElementById('english-level-group');
-
-        const btnPrevPrim = document.getElementById('btn-prev-primary');
-        const btnNextPrim = document.getElementById('btn-next-primary');
-        if (btnPrevPrim && primaryGroup) {
-            btnPrevPrim.addEventListener('click', () => {
-                primaryGroup.scrollBy({ left: -220, behavior: 'smooth' });
-            });
+        // 1. Botón "Al azar (5)" para temáticas locales
+        const btnRandomTopics = document.getElementById('btn-local-random-topics');
+        if (btnRandomTopics) {
+            btnRandomTopics.addEventListener('click', () => this.randomizeLocalTopics());
         }
-        if (btnNextPrim && primaryGroup) {
-            btnNextPrim.addEventListener('click', () => {
-                primaryGroup.scrollBy({ left: 220, behavior: 'smooth' });
-            });
-        }
-
-        const btnPrevEng = document.getElementById('btn-prev-english');
-        const btnNextEng = document.getElementById('btn-next-english');
-        if (btnPrevEng && englishGroup) {
-            btnPrevEng.addEventListener('click', () => {
-                englishGroup.scrollBy({ left: -240, behavior: 'smooth' });
-            });
-        }
-        if (btnNextEng && englishGroup) {
-            btnNextEng.addEventListener('click', () => {
-                englishGroup.scrollBy({ left: 240, behavior: 'smooth' });
-            });
-        }
-
-        // 1. Selector de Grado o Nivel
-        document.querySelectorAll('.grade-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.grade-btn').forEach(b => {
-                    b.classList.remove('active', 'border-blue-600', 'bg-gradient-to-b', 'from-white', 'to-blue-50/50', 'shadow-md');
-                    b.classList.add('border-slate-200/80', 'bg-slate-50/70');
-                    const icon = b.querySelector('.grade-icon');
-                    if (icon) {
-                        icon.className = 'grade-icon w-5 h-5 rounded-full bg-white text-slate-400 border border-slate-200 flex items-center justify-center font-bold text-[10px] shadow-2xs opacity-0';
-                        icon.textContent = '+';
-                    }
-                    const num = b.querySelector('.text-2xl, .text-xl, .text-lg');
-                    if (num) {
-                        num.classList.remove('text-blue-600');
-                        num.classList.add(num.closest('#english-level-group') ? 'text-indigo-600' : 'text-slate-700');
-                    }
-                });
-
-                btn.classList.add('active', 'border-blue-600', 'bg-gradient-to-b', 'from-white', 'to-blue-50/50', 'shadow-md');
-                btn.classList.remove('border-slate-200/80', 'bg-slate-50/70');
-                const activeIcon = btn.querySelector('.grade-icon');
-                if (activeIcon) {
-                    activeIcon.className = 'grade-icon w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-xs text-[10px] opacity-100';
-                    activeIcon.textContent = '✓';
-                }
-                const activeNum = btn.querySelector('.text-2xl, .text-xl, .text-lg');
-                if (activeNum) {
-                    activeNum.classList.add('text-blue-600');
-                    activeNum.classList.remove('text-slate-700');
-                }
-
-                // Centrar suavemente en el carrusel
-                btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-
-                const raw = btn.dataset.grade;
-                this.grade = (raw.startsWith('english') || raw.startsWith('gogetter')) ? raw : parseInt(raw);
-                this.updateGradeLabels();
-                this.updateBoardCategoryLabels();
-            });
-        });
 
         // 2. Selector de Modo
         document.querySelectorAll('.mode-btn').forEach(btn => {
@@ -1165,11 +683,14 @@ class CarreraDelSaberApp {
         const startBtn = document.getElementById('btn-start-game');
         if (startBtn) startBtn.addEventListener('click', () => this.startGame());
 
-        // Atajo Enter
+        // Atajo Enter (solo en modo local y con 5 temáticas seleccionadas)
         window.addEventListener('keydown', (e) => {
             const setup = document.getElementById('setup-screen');
-            if (e.key === 'Enter' && setup && !setup.classList.contains('hidden')) {
-                this.startGame();
+            const localCont = document.getElementById('local-setup-container');
+            if (e.key === 'Enter' && setup && !setup.classList.contains('hidden') && localCont && !localCont.classList.contains('hidden')) {
+                if (this.selectedTopics.length === 5) {
+                    this.startGame();
+                }
             }
         });
 
@@ -1315,7 +836,7 @@ class CarreraDelSaberApp {
             }
             if (whatsappBtn) {
                 const text = encodeURIComponent(
-                    `¡Hola! 🧠🎲 Te invito a jugar a Carrera del Saber, un juego educativo interactivo de primaria e inglés.\n\nJugá gratis acá:\n${url}`
+                    `¡Hola! ⚡🎲 Te invito a jugar a Desafío Pop, la trivia interactiva de fútbol, F1, música, cine, gaming y mucho más.\n\nJugá gratis acá:\n${url}`
                 );
                 whatsappBtn.href = `https://api.whatsapp.com/send?text=${text}`;
             }
@@ -1375,8 +896,8 @@ class CarreraDelSaberApp {
                 nativeShareBtn.addEventListener('click', async () => {
                     try {
                         await navigator.share({
-                            title: 'Carrera del Saber',
-                            text: '¡Desafío interactivo de preguntas y respuestas escolares!',
+                            title: 'Desafío Pop',
+                            text: '¡Trivia interactiva de cultura pop, deportes, cine, música y gaming!',
                             url: getGameUrl()
                         });
                     } catch (e) {
@@ -1390,34 +911,14 @@ class CarreraDelSaberApp {
     }
 
     updateGradeLabels() {
-        const isEnglish = this.isEnglishGrade();
-        const displayName = this.getGradeDisplayName();
         const gradePill = document.getElementById('header-grade-pill');
         if (gradePill) {
-            if (isEnglish) {
-                gradePill.innerHTML = `
-                    <span class="inline-flex items-center gap-1.5">
-                        <svg class="w-4 h-2.5 rounded-xs shadow-2xs overflow-hidden inline-block shrink-0" viewBox="0 0 60 36">
-                            <rect width="60" height="36" fill="#012169"/>
-                            <path d="M0 0 L60 36 M60 0 L0 36" stroke="#ffffff" stroke-width="6"/>
-                            <path d="M0 0 L60 36 M60 0 L0 36" stroke="#C8102E" stroke-width="3.5"/>
-                            <path d="M30 0 v36 M0 18 h60" stroke="#ffffff" stroke-width="10"/>
-                            <path d="M30 0 v36 M0 18 h60" stroke="#C8102E" stroke-width="6"/>
-                        </svg>
-                        <span>${displayName}</span>
-                    </span>
-                `;
-            } else {
-                gradePill.textContent = displayName;
-            }
+            gradePill.textContent = `${this.selectedTopics.length} TEMÁTICAS`;
         }
-
-        const legendLabel = document.getElementById('legend-grade-label');
-        if (legendLabel) legendLabel.textContent = displayName;
 
         const winnerSub = document.getElementById('winner-grade-sub');
         if (winnerSub) {
-            winnerSub.textContent = `¡Conquistó las preguntas de ${displayName}!`;
+            winnerSub.textContent = '¡Conquistó las temáticas de Desafío Pop!';
         }
 
         this.updateSetupSubjectsPreview();
@@ -1425,53 +926,93 @@ class CarreraDelSaberApp {
     }
 
     updateSetupSubjectsPreview() {
-        const preview = document.getElementById('setup-subjects-preview');
-        if (!preview) return;
-        const cats = ['matematica', 'lengua', 'naturales', 'sociales', 'ingenio'];
-        const bubbles = preview.querySelectorAll('span:not(:first-child)');
-        bubbles.forEach((bubble, i) => {
-            if (cats[i]) {
-                const theme = this.getSubjectTheme(cats[i]);
-                if (theme) {
-                    bubble.textContent = theme.emoji;
-                    bubble.title = theme.name;
-                }
-            }
+        const bubblesContainer = document.getElementById('setup-subjects-bubbles');
+        if (!bubblesContainer) return;
+
+        bubblesContainer.innerHTML = '';
+        if (this.selectedTopics.length === 0) {
+            bubblesContainer.innerHTML = '<span class="text-xs font-bold text-slate-400 italic">Elegí 5 temáticas abajo...</span>';
+            return;
+        }
+
+        this.selectedTopics.forEach(topicId => {
+            const theme = this.getSubjectTheme(topicId);
+            if (!theme) return;
+            const pill = document.createElement('span');
+            pill.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-black text-white shadow-xs';
+            pill.style.background = `linear-gradient(135deg, ${theme.gradientFrom}, ${theme.gradientTo})`;
+            pill.title = theme.name;
+            pill.innerHTML = `<span>${theme.emoji}</span><span class="hidden sm:inline">${theme.short}</span>`;
+            bubblesContainer.appendChild(pill);
         });
     }
 
     updateBoardCategoryLabels() {
-        const isEnglish = this.isEnglishGrade();
+        if (this.selectedTopics.length !== 5) return;
+
         TILES_METADATA.forEach(tile => {
-            if (tile.cat === 'comodin') return;
+            if (tile.slot === null || tile.cat === 'comodin') return;
+
+            const topicId = this.selectedTopics[tile.slot];
+            const theme = this.getSubjectTheme(topicId);
+            if (!theme) return;
+
+            // Actualizar metadatos en vivo del casillero
+            tile.cat = topicId;
+            tile.label = theme.name;
+            tile.icon = theme.emoji;
+
             const tileEl = document.getElementById(`tile-${tile.id}`);
             if (!tileEl) return;
+
+            // Color de fondo dinámico según la temática elegida
+            tileEl.style.background = `linear-gradient(to bottom, ${theme.gradientFrom}, ${theme.gradientTo})`;
+
+            // Color del badge numérico en la esquina superior izquierda
+            const numBadge = tileEl.querySelector('div.rounded-full');
+            if (numBadge) {
+                numBadge.style.backgroundColor = theme.badgeBg;
+            }
+
+            // Asegurar corona flotante en casilleros de medalla (star: true)
+            if (tile.star && !tileEl.querySelector('.tile-crown-badge')) {
+                const existingCrown = Array.from(tileEl.children).find(el => el.textContent.trim() === '👑' && el.classList.contains('-top-3.5'));
+                if (!existingCrown) {
+                    const crown = document.createElement('div');
+                    crown.className = 'tile-crown-badge absolute -top-3.5 left-1/2 transform -translate-x-1/2 text-lg sm:text-xl drop-shadow-md pointer-events-none';
+                    crown.textContent = '👑';
+                    tileEl.insertBefore(crown, tileEl.firstChild);
+                }
+            }
+
+            // Etiqueta de texto en desktop
             const span = tileEl.querySelector('span.hidden.md\\:inline');
-            const theme = this.getSubjectTheme(tile.cat);
-            if (span && theme) {
+            if (span) {
                 span.textContent = theme.name;
             }
 
-            // Adaptar ícono temático en casillero
+            // Ocultar SVG escolar o emoji estático de corona central y mostrar emoji de la temática
             const svg = tileEl.querySelector('svg');
-            let emojiSpan = tileEl.querySelector('.tile-emoji-icon');
-            if (isEnglish && theme && theme.emoji) {
-                if (svg) svg.style.display = 'none';
-                if (!emojiSpan) {
-                    emojiSpan = document.createElement('span');
-                    emojiSpan.className = 'tile-emoji-icon text-xl sm:text-2xl md:text-3xl my-0.5 filter drop-shadow select-none leading-none';
-                    if (span) {
-                        tileEl.insertBefore(emojiSpan, span);
-                    } else {
-                        tileEl.appendChild(emojiSpan);
-                    }
+            if (svg) svg.style.display = 'none';
+
+            Array.from(tileEl.children).forEach(el => {
+                if (el.tagName === 'DIV' && el.textContent.trim() === '👑' && !el.classList.contains('-top-3.5') && !el.classList.contains('tile-crown-badge')) {
+                    el.style.display = 'none';
                 }
-                emojiSpan.textContent = theme.emoji;
-                emojiSpan.style.display = 'inline-block';
-            } else {
-                if (svg) svg.style.display = '';
-                if (emojiSpan) emojiSpan.style.display = 'none';
+            });
+
+            let emojiSpan = tileEl.querySelector('.tile-emoji-icon');
+            if (!emojiSpan) {
+                emojiSpan = document.createElement('span');
+                emojiSpan.className = 'tile-emoji-icon text-xl sm:text-2xl md:text-3xl my-0.5 filter drop-shadow select-none leading-none';
+                if (span) {
+                    tileEl.insertBefore(emojiSpan, span);
+                } else {
+                    tileEl.appendChild(emojiSpan);
+                }
             }
+            emojiSpan.textContent = theme.emoji;
+            emojiSpan.style.display = 'inline-block';
         });
     }
 
@@ -1480,10 +1021,10 @@ class CarreraDelSaberApp {
         if (!container) return;
 
         const defaultTeams = [
-            { name: "Escuela San Martín", avatar: "🦁" },
-            { name: "Colegio Sarmiento", avatar: "🐬" },
-            { name: "Escuela Belgrano", avatar: "🚀" },
-            { name: "Instituto Alberdi", avatar: "🦉" }
+            { name: "Equipo Rayo", avatar: "⚡" },
+            { name: "Los Cracks", avatar: "🦁" },
+            { name: "Team Nova", avatar: "🚀" },
+            { name: "Squad Pop", avatar: "🦄" }
         ];
 
         const defaultIndividuals = [
@@ -1527,7 +1068,7 @@ class CarreraDelSaberApp {
                     <div class="flex-1 min-w-0">
                         <input type="text" id="player-input-${i}" class="w-full bg-white px-3 py-1.5 rounded-xl font-bold text-sm text-slate-800 border border-slate-200 focus:outline-none shadow-inner" 
                                value="${playerName}" maxlength="24" 
-                               placeholder="Nombre de ${this.mode === 'teams' ? 'escuela' : 'alumno'}">
+                               placeholder="Nombre de ${this.mode === 'teams' ? 'equipo' : 'jugador'}">
                     </div>
                     <button type="button" class="btn-toggle-avatar-picker text-xs font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2.5 py-1.5 rounded-xl transition-colors cursor-pointer shrink-0 flex items-center gap-1" data-player-index="${i}">
                         <span>Elegir</span>
@@ -1620,7 +1161,7 @@ class CarreraDelSaberApp {
                     }, 180);
                 }
 
-                if (this.audio) this.audio.playDiceShake();
+                if (this.audio) this.audio.playClack(380, 0.04);
             });
         });
     }
@@ -1729,15 +1270,24 @@ class CarreraDelSaberApp {
     }
 
     startGame() {
+        if (this.selectedTopics.length !== 5) {
+            const counter = document.getElementById('local-topics-counter');
+            if (counter) {
+                counter.classList.add('animate-bounce');
+                setTimeout(() => counter.classList.remove('animate-bounce'), 600);
+            }
+            return;
+        }
+
         this.players = [];
 
-        const defaultTeams = ['🦁', '🐬', '🚀', '🦉'];
+        const defaultTeams = ['⚡', '🦁', '🚀', '🦄'];
         const defaultIndividuals = ['🐻', '🐬', '⚡', '🦄'];
         const defaults = this.mode === 'teams' ? defaultTeams : defaultIndividuals;
 
         for (let i = 0; i < this.playerCount; i++) {
             const input = document.getElementById(`player-input-${i}`);
-            const name = input && input.value.trim() ? input.value.trim() : (this.mode === 'teams' ? `Escuela ${i + 1}` : `Jugador ${i + 1}`);
+            const name = input && input.value.trim() ? input.value.trim() : (this.mode === 'teams' ? `Equipo ${i + 1}` : `Jugador ${i + 1}`);
             
             const avatarObj = (this.playerAvatars && this.playerAvatars[i])
                 ? this.playerAvatars[i]
@@ -1796,10 +1346,10 @@ class CarreraDelSaberApp {
             }
         }
 
-        const badgeKeys = ['matematica', 'lengua', 'naturales', 'sociales', 'ingenio'];
+        const badgeKeys = [...this.selectedTopics];
 
-        this.players.forEach(p => {
-            const isActive = p.id === this.currentPlayerIndex;
+        this.players.forEach((p, idx) => {
+            const isActive = this.isOnline ? (idx === this.currentPlayerIndex) : (p.id === this.currentPlayerIndex);
 
             // 1. Desktop card matching Stitch Redesign (compact proportional)
             if (desktopContainer) {
@@ -1812,9 +1362,7 @@ class CarreraDelSaberApp {
                 badgeKeys.forEach(k => {
                     const meta = this.getSubjectTheme(k);
                     const has = p.badges.has(k);
-                    const badgeIcon = (this.isEnglishGrade() && meta.emoji)
-                        ? `<span class="text-base leading-none">${meta.emoji}</span>`
-                        : meta.icon;
+                    const badgeIcon = `<span class="text-base leading-none">${meta.emoji}</span>`;
 
                     if (has) {
                         badgesHtml += `
@@ -1888,9 +1436,7 @@ class CarreraDelSaberApp {
                 badgeKeys.forEach(k => {
                     const meta = this.getSubjectTheme(k);
                     const has = p.badges.has(k);
-                    const miniIcon = (this.isEnglishGrade() && meta.emoji)
-                        ? `<span class="text-[11px] leading-none">${meta.emoji}</span>`
-                        : meta.icon;
+                    const miniIcon = `<span class="text-[11px] leading-none">${meta.emoji}</span>`;
                     if (has) {
                         miniBadges += `<span title="${meta.name}">⭐</span>`;
                     } else {
@@ -2170,7 +1716,7 @@ class CarreraDelSaberApp {
             }
             const helperMsg = document.getElementById('helperMessage');
             if (helperMsg) {
-                helperMsg.textContent = `¡Casillero Comodín! ${player.name} elige sobre qué materia responder.`;
+                helperMsg.textContent = `¡Casillero Comodín! ${player.name} elige sobre qué temática responder.`;
             }
             if (this.isOnline && this.onlineManager) {
                 this.onlineManager.sendComodinActive(tile, player);
@@ -2211,16 +1757,12 @@ class CarreraDelSaberApp {
         const player = this.players[this.currentPlayerIndex];
         const theme = this.getSubjectTheme(tile.cat);
 
-        // Filtrar preguntas del banco curricular según grado y materia
-        const targetGrade = (this.grade === 'english4' || this.grade === 'gogetter4') ? 'gogetter4' : this.grade;
-        let totalCategoryQuestions = QUESTIONS_DATA.filter(q => 
-            (q.grade === targetGrade || (this.grade === 'english4' && q.grade === 'gogetter4')) && q.category === tile.cat
-        );
+        // Filtrar preguntas del banco temático por categoría
+        let totalCategoryQuestions = QUESTIONS_DATA.filter(q => q.category === tile.cat);
 
-        // Fallback pedagógico si el banco de ese nivel aún se está cargando
+        // Fallback seguro si no hubiera preguntas en esa categoría
         if (totalCategoryQuestions.length === 0) {
-            const fallbackGrade = typeof this.grade === 'number' ? 5 : 'gogetter4';
-            totalCategoryQuestions = QUESTIONS_DATA.filter(q => q.grade === fallbackGrade && q.category === tile.cat);
+            totalCategoryQuestions = [...QUESTIONS_DATA];
         }
 
         let availableQuestions = totalCategoryQuestions.filter(q => 
@@ -2266,8 +1808,7 @@ class CarreraDelSaberApp {
 
         const gradeTag = document.getElementById('q-grade-tag');
         if (gradeTag) {
-            const label = this.getGradeDisplayName();
-            gradeTag.textContent = `${label} · ${remainingCount} restantes`;
+            gradeTag.textContent = `Desafío Pop · ${remainingCount} restantes`;
         }
 
         const questionText = document.getElementById('question-text');
@@ -2577,14 +2118,12 @@ class CarreraDelSaberApp {
                 player.badges.forEach(catKey => {
                     const theme = this.getSubjectTheme(catKey);
                     if (!theme) return;
-                    const badgeIcon = (this.isEnglishGrade() && theme.emoji)
-                        ? `<span class="text-xl leading-none">${theme.emoji}</span>`
-                        : theme.icon;
+                    const badgeIcon = `<span class="text-xl leading-none">${theme.emoji}</span>`;
                     const badgeCard = document.createElement('div');
-                    badgeCard.className = `w-12 h-12 rounded-2xl flex flex-col items-center justify-center shadow-xs border-2 ${theme.activeRing} relative p-1`;
+                    badgeCard.className = `w-14 h-14 rounded-2xl flex flex-col items-center justify-center shadow-xs border-2 ${theme.activeRing} relative p-1`;
                     badgeCard.innerHTML = `
                         <div class="scale-110 flex items-center justify-center">${badgeIcon}</div>
-                        <span class="text-[9px] font-black text-slate-700 mt-0.5 leading-none">${theme.short}</span>
+                        <span class="text-[9px] font-black mt-0.5 leading-none">${theme.short}</span>
                         <span class="absolute -top-1 -right-1 text-[10px]">⭐</span>
                     `;
                     badgeCard.title = theme.name;
@@ -2773,35 +2312,46 @@ class CarreraDelSaberApp {
         this.updateDiceInteractivity();
         const modal = document.getElementById('comodin-modal');
         if (!modal) return;
+
+        const grid = document.getElementById('comodin-options-grid');
+        if (grid) {
+            grid.innerHTML = '';
+            this.selectedTopics.forEach((topicId, idx) => {
+                const theme = this.getSubjectTheme(topicId);
+                if (!theme) return;
+                const isLast = idx === this.selectedTopics.length - 1;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.category = topicId;
+                btn.className = `comodin-subject-btn ${isLast ? 'sm:col-span-2' : ''} flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/80 hover:bg-slate-100 text-left transition-all cursor-pointer shadow-xs active:translate-y-0.5 group`;
+                btn.style.borderColor = `${theme.color}55`;
+                btn.innerHTML = `
+                    <span class="w-10 h-10 rounded-xl text-white flex items-center justify-center text-xl shadow-xs group-hover:scale-105 transition-transform shrink-0" style="background: linear-gradient(135deg, ${theme.gradientFrom}, ${theme.gradientTo});">${theme.emoji}</span>
+                    <div class="flex flex-col min-w-0">
+                        <span class="font-black text-slate-800 text-sm truncate">${theme.name}</span>
+                        <span class="text-[10px] font-bold text-slate-500 truncate">${theme.subtitle || 'Temática en juego'}</span>
+                    </div>
+                `;
+                btn.onclick = () => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+
+                    const chosenTile = {
+                        id: this.currentTile ? this.currentTile.id : 5,
+                        cat: topicId,
+                        label: theme.name,
+                        icon: theme.emoji,
+                        star: false
+                    };
+                    this.currentTile = chosenTile;
+                    this.openQuestionModal(chosenTile);
+                };
+                grid.appendChild(btn);
+            });
+        }
+
         modal.classList.remove('hidden');
         modal.classList.add('flex');
-
-        const buttons = modal.querySelectorAll('.comodin-subject-btn');
-        buttons.forEach(btn => {
-            const category = btn.dataset.category;
-            const theme = this.getSubjectTheme(category);
-            const titleEl = btn.querySelector('.font-black');
-            if (titleEl && theme) titleEl.textContent = theme.name;
-            const subEl = btn.querySelector('.text-\\[10px\\]');
-            if (subEl && theme && theme.subtitle) subEl.textContent = theme.subtitle;
-            const iconEl = btn.querySelector('span.rounded-xl');
-            if (iconEl && theme) iconEl.textContent = theme.emoji;
-
-            btn.onclick = () => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                
-                const chosenTile = {
-                    id: this.currentTile ? this.currentTile.id : 5,
-                    cat: category,
-                    label: theme ? theme.name : 'Materia',
-                    icon: theme ? theme.emoji : '📚',
-                    star: false
-                };
-                this.currentTile = chosenTile;
-                this.openQuestionModal(chosenTile);
-            };
-        });
     }
 
     openPointsRedeemModal(player) {
@@ -2814,25 +2364,30 @@ class CarreraDelSaberApp {
         const list = document.getElementById('redeem-badges-list');
         if (list) {
             list.innerHTML = '';
-            const allCats = [
-                { cat: 'matematica', name: this.getSubjectTheme('matematica').name, icon: this.getSubjectTheme('matematica').emoji, bg: 'bg-blue-50 border-blue-300 text-blue-800' },
-                { cat: 'lengua', name: this.getSubjectTheme('lengua').name, icon: this.getSubjectTheme('lengua').emoji, bg: 'bg-red-50 border-red-300 text-red-800' },
-                { cat: 'naturales', name: this.getSubjectTheme('naturales').name, icon: this.getSubjectTheme('naturales').emoji, bg: 'bg-emerald-50 border-emerald-300 text-emerald-800' },
-                { cat: 'sociales', name: this.getSubjectTheme('sociales').name, icon: this.getSubjectTheme('sociales').emoji, bg: 'bg-orange-50 border-orange-300 text-orange-800' },
-                { cat: 'ingenio', name: this.getSubjectTheme('ingenio').name, icon: this.getSubjectTheme('ingenio').emoji, bg: 'bg-purple-50 border-purple-300 text-purple-800' }
-            ];
+            const allCats = this.selectedTopics.map(topicId => {
+                const theme = this.getSubjectTheme(topicId);
+                return {
+                    cat: topicId,
+                    name: theme.name,
+                    icon: theme.emoji,
+                    color: theme.color,
+                    gradientFrom: theme.gradientFrom,
+                    gradientTo: theme.gradientTo
+                };
+            });
 
             const available = allCats.filter(c => !player.badges.has(c.cat));
 
             available.forEach(item => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = `p-3.5 rounded-2xl border-2 ${item.bg} flex items-center gap-3 font-black text-sm text-left hover:scale-[1.02] active:scale-95 transition-all cursor-pointer shadow-xs`;
+                btn.className = 'p-3.5 rounded-2xl border-2 bg-slate-50 hover:bg-slate-100 text-slate-800 flex items-center gap-3 font-black text-sm text-left hover:scale-[1.02] active:scale-95 transition-all cursor-pointer shadow-xs';
+                btn.style.borderColor = `${item.color}66`;
                 btn.innerHTML = `
-                    <span class="w-10 h-10 rounded-xl bg-white shadow-xs flex items-center justify-center text-2xl border border-slate-200 shrink-0">${item.icon}</span>
-                    <div class="flex flex-col">
-                        <span class="text-sm font-black">${item.name}</span>
-                        <span class="text-[10px] font-bold opacity-80">Sumar medalla ⭐</span>
+                    <span class="w-10 h-10 rounded-xl text-white shadow-xs flex items-center justify-center text-2xl shrink-0" style="background: linear-gradient(135deg, ${item.gradientFrom}, ${item.gradientTo});">${item.icon}</span>
+                    <div class="flex flex-col min-w-0">
+                        <span class="text-sm font-black truncate">${item.name}</span>
+                        <span class="text-[10px] font-bold text-slate-500">Sumar medalla ⭐</span>
                     </div>
                 `;
                 btn.onclick = () => {

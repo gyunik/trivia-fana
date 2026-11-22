@@ -10,7 +10,7 @@ class MultiplayerManager {
         this.myPlayerId = '';
         this.isHost = false;
         this.playerName = 'Cami';
-        this.playerAvatar = '🐬';
+        this.playerAvatar = '😎';
         this.selectedTopics = (typeof DEFAULT_SELECTED_TOPICS !== 'undefined')
             ? [...DEFAULT_SELECTED_TOPICS]
             : ['futbol', 'f1', 'musica', 'cine', 'gaming'];
@@ -734,7 +734,7 @@ class MultiplayerManager {
         }
 
         // Configurar jugadores de CarreraDelSaberApp con los jugadores online
-        const avatarsList = ['🐬', '🐻', '🦄', '🦁', '⚡', '🚀', '🦉', '🦖'];
+        const avatarsList = ['😎', '🎸', '🔥', '👑', '🎧', '🏆', '⚡', '🥷'];
         const avatarBgs = [
             'bg-cyan-100 border-2 border-cyan-300',
             'bg-amber-100 border-2 border-amber-300',

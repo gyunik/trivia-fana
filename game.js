@@ -289,24 +289,24 @@ const COMODIN_THEME = {
     activeRing: 'bg-indigo-950/90 border-indigo-400 text-indigo-300'
 };
 
-// --- CATÁLOGO DE AVATARES DISPONIBLES ---
+// --- CATÁLOGO DE AVATARES DISPONIBLES (ESTILO POP / ADULTO) ---
 const AVAILABLE_AVATARS = [
-    { emoji: '🐻', name: 'Oso', bg: 'bg-amber-100', border: 'border-amber-300', gradient: 'from-amber-500 to-yellow-400' },
-    { emoji: '🐬', name: 'Delfín', bg: 'bg-cyan-100', border: 'border-cyan-300', gradient: 'from-cyan-500 to-sky-400' },
-    { emoji: '🦄', name: 'Unicornio', bg: 'bg-pink-100', border: 'border-pink-300', gradient: 'from-pink-500 to-rose-400' },
-    { emoji: '🦁', name: 'León', bg: 'bg-orange-100', border: 'border-orange-300', gradient: 'from-orange-500 to-amber-500' },
-    { emoji: '⚡', name: 'Rayo', bg: 'bg-yellow-100', border: 'border-yellow-300', gradient: 'from-yellow-400 to-amber-500' },
-    { emoji: '🚀', name: 'Cohete', bg: 'bg-red-100', border: 'border-red-300', gradient: 'from-red-500 to-rose-400' },
-    { emoji: '🦉', name: 'Búho', bg: 'bg-purple-100', border: 'border-purple-300', gradient: 'from-purple-500 to-indigo-400' },
-    { emoji: '🦊', name: 'Zorro', bg: 'bg-amber-100', border: 'border-orange-400', gradient: 'from-amber-600 to-orange-400' },
-    { emoji: '🐼', name: 'Panda', bg: 'bg-slate-200', border: 'border-slate-400', gradient: 'from-slate-600 to-slate-400' },
-    { emoji: '🐯', name: 'Tigre', bg: 'bg-amber-100', border: 'border-amber-400', gradient: 'from-orange-500 to-yellow-500' },
-    { emoji: '🦖', name: 'Dino', bg: 'bg-emerald-100', border: 'border-emerald-300', gradient: 'from-emerald-500 to-teal-400' },
-    { emoji: '🤖', name: 'Robot', bg: 'bg-sky-100', border: 'border-sky-300', gradient: 'from-sky-500 to-blue-500' },
-    { emoji: '🐱', name: 'Gatito', bg: 'bg-violet-100', border: 'border-violet-300', gradient: 'from-violet-500 to-purple-400' },
-    { emoji: '🐶', name: 'Perrito', bg: 'bg-amber-100', border: 'border-amber-300', gradient: 'from-amber-500 to-orange-400' },
-    { emoji: '🐙', name: 'Pulpo', bg: 'bg-rose-100', border: 'border-rose-300', gradient: 'from-rose-500 to-pink-500' },
-    { emoji: '🐝', name: 'Abeja', bg: 'bg-yellow-100', border: 'border-yellow-400', gradient: 'from-yellow-500 to-amber-400' }
+    { emoji: '😎', name: 'Cool', bg: 'bg-amber-100', border: 'border-amber-300', gradient: 'from-amber-500 to-yellow-400' },
+    { emoji: '🎸', name: 'Rockstar', bg: 'bg-rose-100', border: 'border-rose-300', gradient: 'from-rose-500 to-pink-500' },
+    { emoji: '🔥', name: 'On Fire', bg: 'bg-orange-100', border: 'border-orange-300', gradient: 'from-orange-500 to-red-500' },
+    { emoji: '👑', name: 'VIP', bg: 'bg-yellow-100', border: 'border-yellow-400', gradient: 'from-yellow-400 to-amber-500' },
+    { emoji: '🎧', name: 'DJ', bg: 'bg-purple-100', border: 'border-purple-300', gradient: 'from-purple-500 to-indigo-500' },
+    { emoji: '🏆', name: 'Campeón', bg: 'bg-amber-100', border: 'border-amber-400', gradient: 'from-amber-500 to-yellow-500' },
+    { emoji: '⚡', name: 'Rayo', bg: 'bg-cyan-100', border: 'border-cyan-300', gradient: 'from-cyan-500 to-sky-400' },
+    { emoji: '🥷', name: 'Ninja', bg: 'bg-slate-200', border: 'border-slate-400', gradient: 'from-slate-700 to-slate-500' },
+    { emoji: '🏎️', name: 'Piloto', bg: 'bg-red-100', border: 'border-red-300', gradient: 'from-red-600 to-rose-500' },
+    { emoji: '🎯', name: 'Crack', bg: 'bg-emerald-100', border: 'border-emerald-300', gradient: 'from-emerald-500 to-teal-400' },
+    { emoji: '🎬', name: 'Cineasta', bg: 'bg-blue-100', border: 'border-blue-300', gradient: 'from-blue-500 to-indigo-500' },
+    { emoji: '🕹️', name: 'Gamer', bg: 'bg-violet-100', border: 'border-violet-300', gradient: 'from-violet-500 to-purple-500' },
+    { emoji: '⚽', name: 'Goleador', bg: 'bg-green-100', border: 'border-green-300', gradient: 'from-green-500 to-emerald-500' },
+    { emoji: '🚀', name: 'Astro', bg: 'bg-sky-100', border: 'border-sky-300', gradient: 'from-sky-500 to-blue-500' },
+    { emoji: '🕶️', name: 'Agente', bg: 'bg-zinc-200', border: 'border-zinc-400', gradient: 'from-zinc-700 to-zinc-500' },
+    { emoji: '👽', name: 'Alien', bg: 'bg-lime-100', border: 'border-lime-400', gradient: 'from-lime-500 to-emerald-500' }
 ];
 
 function getAvatarMetadata(emoji) {
@@ -1022,16 +1022,16 @@ class CarreraDelSaberApp {
 
         const defaultTeams = [
             { name: "Equipo Rayo", avatar: "⚡" },
-            { name: "Los Cracks", avatar: "🦁" },
+            { name: "Los Cracks", avatar: "🔥" },
             { name: "Team Nova", avatar: "🚀" },
-            { name: "Squad Pop", avatar: "🦄" }
+            { name: "Squad Pop", avatar: "👑" }
         ];
 
         const defaultIndividuals = [
-            { name: "Ger", avatar: "🐻" },
-            { name: "Cami", avatar: "🐬" },
-            { name: "Santi", avatar: "⚡" },
-            { name: "Valen", avatar: "🦄" }
+            { name: "Ger", avatar: "😎" },
+            { name: "Cami", avatar: "🎸" },
+            { name: "Santi", avatar: "🔥" },
+            { name: "Valen", avatar: "👑" }
         ];
 
         const defaults = this.mode === 'teams' ? defaultTeams : defaultIndividuals;
@@ -1281,8 +1281,8 @@ class CarreraDelSaberApp {
 
         this.players = [];
 
-        const defaultTeams = ['⚡', '🦁', '🚀', '🦄'];
-        const defaultIndividuals = ['🐻', '🐬', '⚡', '🦄'];
+        const defaultTeams = ['⚡', '🔥', '🚀', '👑'];
+        const defaultIndividuals = ['😎', '🎸', '🔥', '👑'];
         const defaults = this.mode === 'teams' ? defaultTeams : defaultIndividuals;
 
         for (let i = 0; i < this.playerCount; i++) {

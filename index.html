@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>Desafío Pop - Trivia de Entretenimiento</title>
+  <title>Trivia Fana - Trivia Futbolera por Clubes</title>
   <!-- Favicon & PWA App Icons -->
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=popi"/>
-  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=popi"/>
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=popi"/>
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=popi"/>
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=popi"/>
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=fana"/>
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=fana"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=fana"/>
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=fana"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=fana"/>
   <link rel="manifest" href="manifest.json"/>
   <meta name="theme-color" content="#0f172a"/>
   <meta name="mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-  <meta name="apple-mobile-web-app-title" content="Desafío Pop"/>
+  <meta name="apple-mobile-web-app-title" content="Trivia Fana"/>
   <!-- Google Fonts: Plus Jakarta Sans for playful rounded aesthetic -->
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -248,7 +248,7 @@
       animation: avatarTrot 1.4s ease-in-out infinite;
     }
 
-    /* Interactive Neon Topic Cards (Desafío Pop) */
+    /* Interactive Neon Topic Cards (Trivia Fana) */
     .topic-card {
       background: #0f172a;
       border: 2px solid #334155;
@@ -274,18 +274,18 @@
     <div class="flex items-center gap-2.5 sm:gap-3">
       <a href="#" id="header-brand-link" class="flex items-center gap-2.5 sm:gap-3 cursor-pointer group min-w-0">
         <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-800 flex items-center justify-center shadow-xs border border-slate-700/80 overflow-hidden shrink-0 ring-2 ring-indigo-500/20">
-          <img src="assets/mascot.jpg" alt="Popi" class="w-full h-full object-cover animate-avatar-trot" onerror="this.outerHTML='🍿'">
+          <img src="assets/mascot.jpg" alt="Trivia Fana" class="w-full h-full object-cover animate-avatar-trot" onerror="this.outerHTML='⚽'">
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap min-w-0">
-          <h1 class="text-lg sm:text-2xl lg:text-2xl xl:text-3xl font-black tracking-tight text-white whitespace-nowrap">Desafío Pop</h1>
-          <span id="header-grade-pill" class="bg-gradient-to-r from-fuchsia-600 via-purple-600 to-cyan-500 text-white text-[10px] sm:text-xs lg:text-sm font-black px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full uppercase tracking-wider shadow-sm shrink-0">
-            5 TEMÁTICAS
+          <h1 class="text-lg sm:text-2xl lg:text-2xl xl:text-3xl font-black tracking-tight text-white whitespace-nowrap">Trivia Fana</h1>
+          <span id="header-grade-pill" class="bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 text-white text-[10px] sm:text-xs lg:text-sm font-black px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full uppercase tracking-wider shadow-sm shrink-0">
+            5 CATEGORÍAS
           </span>
         </div>
       </a>
     </div>
     <p class="text-slate-400 font-semibold text-[11px] sm:text-xs sm:text-sm mt-0.5 ml-11 sm:ml-12 truncate hidden sm:block">
-      Trivia interactiva de cultura pop, deportes y entretenimiento
+      Trivia futbolera por clubes: a ver quién es más hincha
     </p>
   </div>
 
@@ -342,39 +342,39 @@
 <section id="setup-screen" class="max-w-[1040px] w-full mx-auto flex-1 flex flex-col justify-center items-center py-4">
         <div class="w-full flex flex-col gap-6 relative">
             
-            <!-- Hero Setup Title with Mascot Nelo (A la derecha como en el diseño Stitch, perfectamente alineado) -->
+            <!-- Hero Setup Title -->
             <div class="relative bg-white rounded-3xl p-6 sm:p-8 md:p-10 card-stitch overflow-hidden border border-slate-200/80 shadow-md">
                 <!-- Glow ambient shapes inside hero -->
                 <div class="absolute -right-12 -top-12 w-52 h-52 rounded-full bg-amber-200/20 blur-2xl pointer-events-none"></div>
-                <div class="absolute -left-10 -bottom-10 w-48 h-48 rounded-full bg-purple-200/25 blur-2xl pointer-events-none"></div>
+                <div class="absolute -left-10 -bottom-10 w-48 h-48 rounded-full bg-emerald-200/25 blur-2xl pointer-events-none"></div>
 
                 <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8">
                     
                     <!-- Left Title Info -->
                     <div class="flex-1 text-center md:text-left">
-                        <!-- Pop Culture Badge -->
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-fuchsia-100 via-purple-100 to-cyan-100 border border-fuchsia-200/70 shadow-2xs mb-3">
-                            <span class="text-base">⚡</span>
-                            <span class="text-xs font-black text-slate-800 tracking-wider uppercase">Trivia Pop & Entretenimiento</span>
-                            <span class="inline-block w-2 h-2 rounded-full bg-fuchsia-500 animate-pulse"></span>
+                        <!-- Football Trivia Badge -->
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-emerald-100 via-teal-100 to-sky-100 border border-emerald-200/70 shadow-2xs mb-3">
+                            <span class="text-base">⚽</span>
+                            <span class="text-xs font-black text-slate-800 tracking-wider uppercase">Trivia Futbolera por Clubes</span>
+                            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         </div>
 
                         <!-- Main Title with colorful gradient -->
                         <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                            ARMÁ TU <span class="bg-gradient-to-r from-fuchsia-600 via-purple-600 to-cyan-500 bg-clip-text text-transparent">DESAFÍO POP</span>
+                            ARMÁ TU <span class="bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-500 bg-clip-text text-transparent">TRIVIA FANA</span>
                         </h2>
                         <p class="text-sm sm:text-base font-semibold text-slate-500 mt-2 max-w-xl">
-                            Elegí tus 5 temáticas favoritas entre 10 categorías populares, armá los jugadores y salí a conquistar el tablero.
+                            Elegí tu club, competí con hasta 4 jugadores y demostrá quién es más hincha respondiendo sobre su propio equipo.
                         </p>
 
-                        <!-- Temáticas en juego Mini-Preview (dinámico) -->
+                        <!-- Categorías en juego Mini-Preview (dinámico) -->
                         <div class="flex items-center justify-center md:justify-start gap-1.5 mt-4 flex-wrap" id="setup-subjects-preview">
-                            <span class="text-xs font-extrabold text-slate-500 mr-1.5">Temáticas en juego:</span>
+                            <span class="text-xs font-extrabold text-slate-500 mr-1.5">Categorías en juego:</span>
                             <div id="setup-subjects-bubbles" class="flex items-center gap-1.5 flex-wrap"></div>
                         </div>
                     </div>
 
-                    <!-- Right Side: MASCOTA CEREBRO CORRIENDO ANIMADA (GRANDE Y SIN ESPACIOS VACÍOS) -->
+                    <!-- Right Side: Mascota animada -->
                     <div class="relative flex-shrink-0 flex flex-col items-center">
                         <div class="relative w-56 h-56 sm:w-60 sm:h-60 rounded-3xl bg-gradient-to-tr from-blue-100 via-indigo-50 to-white flex items-center justify-center shadow-lg border-2 border-indigo-200/80">
                             <div class="absolute inset-2 sm:inset-2.5 rounded-2xl bg-white flex flex-col items-center justify-between p-2 text-center overflow-hidden shadow-inner border border-slate-100">
@@ -382,11 +382,11 @@
                                 <div class="w-full flex-1 rounded-xl overflow-hidden border border-indigo-100/80 shadow-2xs bg-slate-50 flex items-center justify-center">
                                     <video src="assets/mascot_animated.mp4" poster="assets/mascot.jpg" autoplay loop muted playsinline preload="auto" class="w-full h-full object-cover pointer-events-none select-none"></video>
                                 </div>
-                                <span class="text-xs sm:text-sm font-black uppercase text-blue-700 pt-1.5 pb-0.5 tracking-wider shrink-0">¡POPI AL CONTROL!</span>
+                                <span class="text-xs sm:text-sm font-black uppercase text-emerald-700 pt-1.5 pb-0.5 tracking-wider shrink-0">¡A VER QUIÉN ES MÁS HINCHA!</span>
                             </div>
                             <!-- Star floaters -->
-                            <span class="absolute -top-3 -right-2 text-2xl select-none animate-bounce">⭐</span>
-                            <span class="absolute -bottom-2 -left-2 text-xl select-none">✨</span>
+                            <span class="absolute -top-3 -right-2 text-2xl select-none animate-bounce">🏆</span>
+                            <span class="absolute -bottom-2 -left-2 text-xl select-none">⚽</span>
                         </div>
                     </div>
 
@@ -443,30 +443,27 @@
             <!-- CONTENEDOR MODO LOCAL (DEFAULT) -->
             <div id="local-setup-container" class="flex flex-col gap-6">
 
-                <!-- 1. Elegí tus 5 Temáticas Populares -->
+                <!-- 1. Las 5 Categorías de Trivia Fana -->
                 <section class="bg-[#1e293b] rounded-3xl p-5 sm:p-7 border border-slate-700/90 shadow-xl">
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-fuchsia-500 to-cyan-500 flex items-center justify-center text-white font-black shadow-sm text-sm">
+                            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-500 flex items-center justify-center text-white font-black shadow-sm text-sm">
                                 1
                             </div>
                             <div>
-                                <h3 class="text-lg sm:text-xl font-black text-white">Elegí tus 5 Temáticas</h3>
-                                <p class="text-xs font-semibold text-slate-400">Hacé clic para activar o desactivar categorías. El tablero y las medallas se adaptan al instante.</p>
+                                <h3 class="text-lg sm:text-xl font-black text-white">Las 5 Categorías del Tablero</h3>
+                                <p class="text-xs font-semibold text-slate-400">Parejas para todos los clubes: Historia, Ídolos, Clásicos, Mística y Ojo de Hincha.</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-2">
                             <span id="local-topics-counter" class="text-xs font-black uppercase px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 tracking-wider shadow-xs">
-                                Seleccionadas: 5 / 5
+                                5 Categorías Activas
                             </span>
-                            <button type="button" id="btn-local-random-topics" class="text-xs font-black px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-600 transition cursor-pointer active:scale-95" title="Sortear 5 temáticas al azar">
-                                🎲 Al azar
-                            </button>
                         </div>
                     </div>
 
                     <div id="local-topics-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-                        <!-- Tarjetas de las 10 temáticas renderizadas dinámicamente por game.js -->
+                        <!-- Tarjetas de las 5 categorías renderizadas dinámicamente por game.js -->
                     </div>
                 </section>
 
@@ -542,36 +539,29 @@
                         </div>
                     </section>
 
-                    <!-- 4. Nombres y Avatares -->
+                    <!-- 4. Nombres y Clubes -->
                     <section class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-7 card-stitch border border-slate-200/80 shadow-md">
                         <div class="flex items-center justify-between gap-3 mb-4">
                             <div class="flex items-center gap-2.5">
                                 <div class="w-8 h-8 rounded-xl bg-amber-500 flex items-center justify-center text-white font-black shadow-sm text-sm">
                                     4
                                 </div>
-                                <h3 class="text-lg sm:text-xl font-black text-slate-800">Nombres y Avatares</h3>
+                                <h3 class="text-lg sm:text-xl font-black text-slate-800">Nombres y Clubes</h3>
                             </div>
                             <span class="text-[11px] font-black uppercase px-3 py-1 rounded-full bg-amber-100 text-amber-800 tracking-wider" id="registered-badge-tag">
-                                2 REGISTRADOS
+                                2 HINCHAS
                             </span>
                         </div>
 
-                        <!-- Avatar Gallery Helper Bar -->
-                        <div class="mb-3.5 p-2 px-3 bg-slate-50 rounded-2xl border border-slate-200/70 flex items-center justify-between flex-wrap gap-2">
+                        <!-- Club Gallery Helper Bar -->
+                        <div class="mb-3.5 p-2.5 px-3 bg-slate-50 rounded-2xl border border-slate-200/70 flex items-center justify-between flex-wrap gap-2">
                             <div class="flex items-center gap-1.5">
-                                <span class="text-xs font-bold text-slate-600">Avatares disponibles:</span>
-                                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">16 Personajes</span>
+                                <span class="text-xs font-bold text-slate-600">Elegí tu club:</span>
+                                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">5 Grandes</span>
                             </div>
-                            <div class="flex items-center gap-1 text-lg">
-                                <span class="w-8 h-8 rounded-full bg-white shadow-xs flex items-center justify-center cursor-default" title="Cool">😎</span>
-                                <span class="w-8 h-8 rounded-full bg-white shadow-xs flex items-center justify-center cursor-default" title="Rockstar">🎸</span>
-                                <span class="w-8 h-8 rounded-full bg-white shadow-xs flex items-center justify-center cursor-default" title="On Fire">🔥</span>
-                                <span class="w-8 h-8 rounded-full bg-white shadow-xs flex items-center justify-center cursor-default" title="VIP">👑</span>
-                                <span class="w-8 h-8 rounded-full bg-white shadow-xs flex items-center justify-center cursor-default" title="DJ">🎧</span>
-                                <span class="w-8 h-8 rounded-full bg-white shadow-xs flex items-center justify-center cursor-default" title="Campeón">🏆</span>
-                                <span class="w-8 h-8 rounded-full bg-white shadow-xs flex items-center justify-center cursor-default" title="Rayo">⚡</span>
-                                <span class="w-8 h-8 rounded-full bg-white shadow-xs flex items-center justify-center cursor-default" title="Ninja">🥷</span>
-                            </div>
+                            <span class="text-[11px] font-semibold text-slate-500">
+                                Pueden repetir club: usa Titular, Suplente, Alternativa y Especial
+                            </span>
                         </div>
 
                         <!-- Players Input List (Generado dinámicamente por game.js) -->
@@ -599,12 +589,12 @@
                             <div class="flex items-start justify-between gap-3">
                                 <div class="flex items-center gap-2">
                                     <span class="text-2xl">⭐</span>
-                                    <span class="font-black text-sm sm:text-base text-blue-700">Coleccionar 4 Medallas Temáticas</span>
+                                    <span class="font-black text-sm sm:text-base text-blue-700">Coleccionar 4 Medallas Futboleras</span>
                                 </div>
                                 <span class="goal-check w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-xs shrink-0 text-xs">✓</span>
                             </div>
                             <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-2">
-                                Demostrá que sabés de todo conquistando 4 insignias distintas de las 5 temáticas elegidas para la partida.
+                                Demostrá cuánto sabés de tu club conquistando 4 insignias distintas de las 5 categorías del tablero.
                             </p>
                             <div class="mt-3 flex items-center gap-1.5 text-amber-600 text-[11px] font-black uppercase tracking-wider">
                                 <span>🏅</span>
@@ -689,13 +679,13 @@
 
                 <!-- BIG HERO ACTION BUTTON -->
                 <div class="pt-2 pb-4 flex flex-col items-center">
-                    <button id="btn-start-game" class="w-full sm:w-4/5 py-4 sm:py-5 px-8 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-purple-600 to-cyan-600 hover:from-fuchsia-500 hover:to-cyan-500 text-white font-black text-lg sm:text-xl md:text-2xl tracking-wide shadow-xl hover:shadow-2xl hover:scale-[1.01] active:scale-[0.99] transition-all duration-150 flex items-center justify-center gap-3.5 group cursor-pointer uppercase" type="button">
-                        <span class="text-2xl sm:text-3xl group-hover:rotate-12 transition-transform duration-200">🚀</span>
-                        <span id="btn-start-game-label">¡Comenzar el Desafío!</span>
+                    <button id="btn-start-game" class="w-full sm:w-4/5 py-4 sm:py-5 px-8 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 hover:from-emerald-500 hover:to-sky-500 text-white font-black text-lg sm:text-xl md:text-2xl tracking-wide shadow-xl hover:shadow-2xl hover:scale-[1.01] active:scale-[0.99] transition-all duration-150 flex items-center justify-center gap-3.5 group cursor-pointer uppercase" type="button">
+                        <span class="text-2xl sm:text-3xl group-hover:rotate-12 transition-transform duration-200">⚽</span>
+                        <span id="btn-start-game-label">¡Comenzar Trivia Fana!</span>
                         <svg class="w-6 h-6 sm:w-7 sm:h-7 group-hover:translate-x-1.5 transition-transform duration-200 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
                     </button>
                     <p id="start-game-hint" class="text-xs font-bold text-slate-400 mt-2.5 text-center">
-                        Tablero oficial de 26 casilleros con tus 5 temáticas populares listas para jugar.
+                        Tablero oficial de 26 casilleros listo para demostrar quién sabe más de su club.
                     </p>
                     <button id="btn-share-setup" type="button" class="mt-3.5 py-2.5 px-5 rounded-2xl bg-slate-800/90 hover:bg-slate-700/90 text-emerald-400 border border-slate-700 text-xs sm:text-sm font-extrabold transition-all flex items-center gap-2.5 cursor-pointer shadow-sm active:scale-95">
                         <span class="text-base">📲</span>
@@ -734,23 +724,16 @@
                         </div>
                     </div>
 
-                    <!-- Datos Anfitrión: Nombre y Avatar -->
+                    <!-- Datos Anfitrión: Nombre y Club -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="flex flex-col gap-2">
                             <label class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Tu Nombre</label>
                             <input type="text" id="host-player-name" value="Cami" placeholder="Tu nombre..." class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-600 focus:outline-none font-bold text-slate-800 text-base bg-white shadow-2xs">
                         </div>
                         <div class="flex flex-col gap-2">
-                            <label class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Elegí tu Avatar</label>
-                            <div class="grid grid-cols-4 sm:grid-cols-8 gap-2" id="host-avatar-selector">
-                                <button type="button" class="avatar-opt active p-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-2xl text-center shadow-xs cursor-pointer" data-avatar="😎" title="Cool">😎</button>
-                                <button type="button" class="avatar-opt p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-2xl text-center cursor-pointer" data-avatar="🎸" title="Rockstar">🎸</button>
-                                <button type="button" class="avatar-opt p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-2xl text-center cursor-pointer" data-avatar="🔥" title="On Fire">🔥</button>
-                                <button type="button" class="avatar-opt p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-2xl text-center cursor-pointer" data-avatar="👑" title="VIP">👑</button>
-                                <button type="button" class="avatar-opt p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-2xl text-center cursor-pointer" data-avatar="🎧" title="DJ">🎧</button>
-                                <button type="button" class="avatar-opt p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-2xl text-center cursor-pointer" data-avatar="🏆" title="Campeón">🏆</button>
-                                <button type="button" class="avatar-opt p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-2xl text-center cursor-pointer" data-avatar="⚡" title="Rayo">⚡</button>
-                                <button type="button" class="avatar-opt p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-2xl text-center cursor-pointer" data-avatar="🥷" title="Ninja">🥷</button>
+                            <label class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Elegí tu Club</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="host-club-selector">
+                                <!-- Renderizado dinámicamente por multiplayer.js desde CLUBS_LIST -->
                             </div>
                         </div>
                     </div>
@@ -774,21 +757,16 @@
                         </div>
                     </div>
 
-                    <!-- Elegí tus 5 Temáticas para la Partida Online -->
+                    <!-- Categorías Fijas de la Partida Online -->
                     <div class="flex flex-col gap-3 bg-[#0f172a] rounded-2xl p-4 border border-slate-700/80">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-base">🎯</span>
-                                <label class="text-xs font-black text-white uppercase tracking-wider">Elegí tus 5 Temáticas</label>
+                                <span class="text-base">⚽</span>
+                                <label class="text-xs font-black text-white uppercase tracking-wider">Las 5 Categorías del Tablero</label>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <span id="online-topics-counter" class="text-[11px] font-black px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
-                                    Seleccionadas: 5 / 5
-                                </span>
-                                <button type="button" id="btn-online-random-topics" class="text-[11px] font-black px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-600 transition cursor-pointer active:scale-95">
-                                    🎲 Al azar
-                                </button>
-                            </div>
+                            <span id="online-topics-counter" class="text-[11px] font-black px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                                5 Categorías Activas
+                            </span>
                         </div>
                         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="online-topics-grid">
                             <!-- Renderizado dinámicamente por multiplayer.js -->
@@ -825,23 +803,16 @@
                         <span class="text-[11px] text-slate-400 font-semibold">Código de 4 letras</span>
                     </div>
 
-                    <!-- Datos Jugador: Nombre y Avatar -->
+                    <!-- Datos Jugador: Nombre y Club -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="flex flex-col gap-2">
                             <label class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Tu Nombre</label>
                             <input type="text" id="guest-player-name" placeholder="Tu nombre o apodo..." class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-emerald-600 focus:outline-none font-bold text-slate-800 text-base bg-white shadow-2xs">
                         </div>
                         <div class="flex flex-col gap-2">
-                            <label class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Elegí tu Avatar</label>
-                            <div class="grid grid-cols-4 sm:grid-cols-8 gap-2" id="guest-avatar-selector">
-                                <button type="button" class="avatar-opt p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-2xl text-center cursor-pointer" data-avatar="😎" title="Cool">😎</button>
-                                <button type="button" class="avatar-opt active p-2 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-2xl text-center shadow-xs cursor-pointer" data-avatar="🎸" title="Rockstar">🎸</button>
-                                <button type="button" class="avatar-opt p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-2xl text-center cursor-pointer" data-avatar="🔥" title="On Fire">🔥</button>
-                                <button type="button" class="avatar-opt p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-2xl text-center cursor-pointer" data-avatar="👑" title="VIP">👑</button>
-                                <button type="button" class="avatar-opt p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-2xl text-center cursor-pointer" data-avatar="🎧" title="DJ">🎧</button>
-                                <button type="button" class="avatar-opt p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-2xl text-center cursor-pointer" data-avatar="🏆" title="Campeón">🏆</button>
-                                <button type="button" class="avatar-opt p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-2xl text-center cursor-pointer" data-avatar="⚡" title="Rayo">⚡</button>
-                                <button type="button" class="avatar-opt p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-2xl text-center cursor-pointer" data-avatar="🥷" title="Ninja">🥷</button>
+                            <label class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Elegí tu Club</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="guest-club-selector">
+                                <!-- Renderizado dinámicamente por multiplayer.js desde CLUBS_LIST -->
                             </div>
                         </div>
                     </div>
@@ -1217,93 +1188,26 @@
       <!-- ================= CENTER ACTION CANVAS (Cols 2 to 7, Rows 2 to 6) ================= -->
       <div class="col-start-2 col-span-6 row-start-2 row-span-5 flex flex-col items-center justify-center p-2 sm:p-3 relative rounded-2xl sm:rounded-3xl stage-dark-arena overflow-hidden min-h-0 min-w-0" data-purpose="center-game-stage" id="centerStage">
         
-        <!-- THEMATIC BOARD BACKGROUND WATERMARK (TENUE Y EDUCATIVO EN TONO CLARO CON 7% OPACIDAD) -->
+        <!-- FOOTBALL BOARD BACKGROUND WATERMARK (TENUE EN TONO CLARO CON 7% OPACIDAD) -->
         <div class="absolute inset-0 pointer-events-none select-none overflow-hidden rounded-2xl sm:rounded-3xl flex items-center justify-center -z-0">
-          <!-- Subtle SVG Knowledge & Game Doodles Watermark: Libro, Bombilla, Planeta, Átomo, Signo de pregunta, Engranaje, Escuadra -->
           <svg class="w-full h-full text-slate-200" style="opacity: 0.07;" viewBox="0 0 600 450" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <!-- Concentric Knowledge Circuit / Orbits -->
-            <circle cx="300" cy="225" r="185" stroke-width="1.2" stroke-dasharray="6 6" />
-            <circle cx="300" cy="225" r="125" stroke-width="0.8" stroke-dasharray="3 5" />
-            <circle cx="300" cy="225" r="65" stroke-width="0.6" stroke-dasharray="2 4" />
-            
-            <!-- Central Cardinal Compass / Starburst hints -->
-            <path d="M300 25 L300 425 M100 225 L500 225" stroke-width="0.5" stroke-dasharray="2 8" />
-            
-            <!-- SIGNO DE PREGUNTA CENTRAL SUPERIOR -->
-            <g transform="translate(300, 72) scale(1.15)" stroke-width="1.8">
-              <path d="M 0 -14 C -8 -14, -11 -9, -11 -4 C -11 3, 0 6, 0 13" stroke-linecap="round" />
-              <circle cx="0" cy="20" r="2.2" fill="currentColor" stroke="none" />
-            </g>
-
-            <!-- TOP-LEFT: Lengua & Literatura (Libro abierto y pluma) -->
-            <g transform="translate(45, 40) scale(1.1)" stroke-width="1.4">
-              <path d="M5 25 C15 15, 30 18, 40 22 C50 18, 65 15, 75 25 L75 50 C65 40, 50 43, 40 47 C30 43, 15 40, 5 50 Z" />
-              <path d="M40 22 L40 47" />
-              <!-- Letras A B C flotantes -->
-              <text x="82" y="32" font-size="11" font-weight="bold" fill="currentColor" stroke="none">A</text>
-              <text x="88" y="46" font-size="9" font-weight="bold" fill="currentColor" stroke="none">B</text>
-              <text x="78" y="58" font-size="10" font-weight="bold" fill="currentColor" stroke="none">C</text>
-            </g>
-
-            <!-- TOP-RIGHT: C. Naturales (Átomo con órbitas elípticas y Erlenmeyer) -->
-            <g transform="translate(490, 40) scale(1.05)" stroke-width="1.4">
-              <!-- Átomo -->
-              <circle cx="35" cy="35" r="4" fill="currentColor" stroke="none" />
-              <ellipse cx="35" cy="35" rx="30" ry="11" transform="rotate(30 35 35)" />
-              <ellipse cx="35" cy="35" rx="30" ry="11" transform="rotate(-30 35 35)" />
-              <ellipse cx="35" cy="35" rx="30" ry="11" transform="rotate(90 35 35)" />
-              <!-- Matraz / Probeta -->
-              <path d="M -22 18 L -14 18 L -14 28 L -5 45 C -4 47, -6 50, -9 50 L -27 50 C -30 50, -32 47, -31 45 L -22 28 Z" stroke-width="1.2" />
-              <path d="M -26 43 Q -18 39 -10 43" stroke-width="1" />
-            </g>
-
-            <!-- BOTTOM-LEFT: C. Sociales (Planeta / Globo terráqueo con paralelos y meridiano) -->
-            <g transform="translate(45, 335) scale(1.1)" stroke-width="1.4">
-              <circle cx="35" cy="35" r="24" />
-              <ellipse cx="35" cy="35" rx="12" ry="24" />
-              <path d="M11 35 L59 35" />
-              <path d="M15 23 Q35 29 55 23" />
-              <path d="M15 47 Q35 41 55 47" />
-              <!-- Rosa de los vientos / compás pequeño -->
-              <path d="M68 18 L73 10 L78 18 L86 23 L78 28 L73 36 L68 28 L60 23 Z" stroke-width="1" fill="currentColor" fill-opacity="0.2" />
-            </g>
-
-            <!-- BOTTOM-RIGHT: Matemática (Escuadra, Compás y Símbolos) -->
-            <g transform="translate(490, 340) scale(1.1)" stroke-width="1.4">
-              <!-- Escuadra / Triángulo regla -->
-              <path d="M10 50 L55 50 L10 10 Z" />
-              <path d="M18 44 L40 44 L18 25 Z" stroke-width="1" />
-              <!-- Símbolos matemáticos flotantes -->
-              <text x="-15" y="24" font-size="13" font-weight="bold" fill="currentColor" stroke="none">π</text>
-              <text x="-25" y="42" font-size="15" font-weight="bold" fill="currentColor" stroke="none">∑</text>
-              <text x="-8" y="52" font-size="13" font-weight="bold" fill="currentColor" stroke="none">√</text>
-              <text x="25" y="8" font-size="12" font-weight="bold" fill="currentColor" stroke="none">%</text>
-            </g>
-
-            <!-- MID-LEFT: Bombilla de ideas / creatividad -->
-            <g transform="translate(35, 195) scale(1)" stroke-width="1.3">
-              <path d="M20 12 C13 12 8 17 8 23 C8 27 11 31 13 34 L13 38 L27 38 L27 34 C29 31 32 27 32 23 C32 17 27 12 20 12 Z" />
-              <path d="M14 42 L26 42 M16 45 L24 45" />
-              <path d="M20 4 L20 8 M6 8 L9 11 M34 8 L31 11" stroke-width="1.2" />
-            </g>
-
-            <!-- MID-RIGHT: Engranaje / Pensamiento lógico -->
-            <g transform="translate(525, 200) scale(0.9)" stroke-width="1.3">
-              <circle cx="20" cy="20" r="8" />
-              <circle cx="20" cy="20" r="14" stroke-dasharray="5 4" stroke-width="2.5" />
-              <path d="M20 2 L20 6 M20 34 L20 38 M2 20 L6 20 M34 20 L38 20" stroke-width="2" />
-            </g>
-
-            <!-- Ambient sparkle stars scattered softly -->
-            <g fill="currentColor" stroke="none">
-              <!-- Sparkle 1 -->
-              <path d="M170 85 Q170 95 180 95 Q170 95 170 105 Q170 95 160 95 Q170 95 170 85 Z" />
-              <!-- Sparkle 2 -->
-              <path d="M430 85 Q430 95 440 95 Q430 95 430 105 Q430 95 420 95 Q430 95 430 85 Z" />
-              <!-- Sparkle 3 -->
-              <path d="M160 360 Q160 370 170 370 Q160 370 160 380 Q160 370 150 370 Q160 370 160 360 Z" />
-              <!-- Sparkle 4 -->
-              <path d="M440 355 Q440 365 450 365 Q440 365 440 375 Q440 365 430 365 Q440 365 440 355 Z" />
+            <!-- Cancha de fútbol de fondo -->
+            <rect x="40" y="35" width="520" height="380" rx="18" stroke-width="2" />
+            <line x1="300" y1="35" x2="300" y2="415" stroke-width="1.8" />
+            <circle cx="300" cy="225" r="72" stroke-width="1.8" />
+            <circle cx="300" cy="225" r="5" fill="currentColor" stroke="none" />
+            <rect x="40" y="135" width="75" height="180" stroke-width="1.6" />
+            <rect x="485" y="135" width="75" height="180" stroke-width="1.6" />
+            <rect x="40" y="175" width="28" height="100" stroke-width="1.4" />
+            <rect x="532" y="175" width="28" height="100" stroke-width="1.4" />
+            <!-- Pelota central sutil -->
+            <circle cx="300" cy="75" r="18" stroke-width="1.6" />
+            <polygon points="300,66 307,71 304,80 296,80 293,71" stroke-width="1.2" />
+            <!-- Trofeo inferior sutil -->
+            <g transform="translate(280, 355)" stroke-width="1.5">
+              <path d="M8 6 H32 L29 22 C28 28 12 28 11 22 Z" />
+              <path d="M8 10 C2 10 2 18 9 19 M32 10 C38 10 38 18 31 19" />
+              <path d="M20 26 V35 M13 35 H27" />
             </g>
           </svg>
         </div>
@@ -1415,13 +1319,19 @@
         </div>
 
         <!-- Spectator HUD for online multiplayer -->
-        <div id="spectator-hud" class="hidden absolute top-2 left-1/2 transform -translate-x-1/2 w-11/12 max-w-lg bg-slate-900/95 backdrop-blur-md border-2 border-cyan-400 text-white rounded-2xl p-3 shadow-2xl z-40 flex-col gap-1 text-center">
-          <div class="flex items-center justify-between text-[11px] font-black text-cyan-200">
+        <div id="spectator-hud" class="hidden absolute top-2 left-1/2 transform -translate-x-1/2 w-11/12 max-w-lg bg-slate-900/95 backdrop-blur-md border-2 border-cyan-400 text-white rounded-2xl p-3 shadow-2xl z-40 flex-col gap-1.5 text-center">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-black text-cyan-200 flex-wrap">
             <span id="spectator-hud-title">EN VIVO · MODO ESPECTADOR</span>
-            <span id="spectator-hud-category" class="bg-slate-800 px-2 py-0.5 rounded-full">📚 Materia</span>
+            <div class="flex items-center gap-1.5">
+              <span id="spectator-hud-difficulty" class="hidden px-2 py-0.5 rounded-full border text-[10px] font-black uppercase">Media</span>
+              <span id="spectator-hud-category" class="bg-slate-800 px-2 py-0.5 rounded-full">⚽ Categoría</span>
+            </div>
           </div>
-          <p id="spectator-hud-question" class="text-xs sm:text-sm font-extrabold text-white mt-1 line-clamp-2">"Pregunta en vivo..."</p>
-          <div id="spectator-hud-status" class="text-[11px] font-bold text-amber-300 mt-0.5">Esperando respuesta...</div>
+          <div id="spectator-hud-media" class="hidden justify-center">
+            <img id="spectator-hud-media-img" src="" alt="" class="max-h-20 w-auto object-contain rounded-lg border border-slate-700 bg-slate-950/60 p-1"/>
+          </div>
+          <p id="spectator-hud-question" class="text-xs sm:text-sm font-extrabold text-white line-clamp-2">"Pregunta en vivo..."</p>
+          <div id="spectator-hud-status" class="text-[11px] font-bold text-amber-300">Esperando respuesta...</div>
         </div>
 
         <!-- Bottom subtle stage ambient gradient glow -->
@@ -1467,7 +1377,7 @@
 
 <!-- BEGIN: BottomStatusFooter -->
 <footer class="w-full max-w-[1720px] mx-auto mt-3 pt-2 text-center text-xs font-semibold text-slate-400 flex flex-wrap items-center justify-between gap-2" data-purpose="bottom-footer">
-  <div>Desafío Pop © Trivia Interactiva de Entretenimiento</div>
+  <div>Trivia Fana © Trivia Futbolera por Clubes</div>
   <div class="flex items-center gap-3">
     <span>Tablero Oficial de 26 Casilleros</span>
     <span>•</span>
@@ -1478,14 +1388,20 @@
 
 <!-- BEGIN: Modals -->
 <div id="question-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
-        <div class="w-full max-w-xl max-h-[92vh] bg-slate-900 text-slate-100 rounded-3xl overflow-hidden shadow-2xl border border-slate-700 flex flex-col my-auto transform transition-all animate-in fade-in zoom-in duration-200">
-            <!-- Modal Header (Compacto) -->
-            <div id="modal-header" class="px-4 py-3 sm:px-5 sm:py-3.5 text-white flex items-center justify-between bg-blue-600 shrink-0">
-                <div class="flex items-center gap-2.5 sm:gap-3">
-                    <span id="q-category-icon" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/20 flex items-center justify-center text-xl sm:text-2xl shrink-0">📐</span>
-                    <div class="flex flex-col">
-                        <span id="q-category-name" class="font-black text-base sm:text-lg tracking-wide uppercase leading-tight">MATEMÁTICA</span>
-                        <span id="q-badge-indicator" class="text-[9px] sm:text-[10px] font-black bg-amber-300 text-amber-900 px-2 py-0.5 rounded-full inline-block mt-0.5 w-fit">⭐ ¡CASILLERO DE MEDALLA!</span>
+        <div id="question-modal-card" class="w-full max-w-xl max-h-[92vh] bg-slate-900 text-slate-100 rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-700 flex flex-col my-auto transform transition-all animate-in fade-in zoom-in duration-200">
+            <!-- Modal Header (Colores del Club activo) -->
+            <div id="modal-header" class="px-4 py-3 sm:px-5 sm:py-3.5 text-white flex items-center justify-between bg-blue-600 shrink-0 transition-colors">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <span id="q-club-crest" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-black/25 p-1 flex items-center justify-center shrink-0 border border-white/25">⚽</span>
+                    <div class="flex flex-col min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span id="q-category-icon" class="text-sm sm:text-base leading-none">🏆</span>
+                            <span id="q-category-name" class="font-black text-sm sm:text-base tracking-wide uppercase leading-tight truncate">HISTORIA Y TÍTULOS</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+                            <span id="q-club-badge" class="text-[10px] font-black bg-black/30 text-white px-2 py-0.5 rounded-full uppercase tracking-wider border border-white/20">Club</span>
+                            <span id="q-badge-indicator" class="text-[9px] sm:text-[10px] font-black bg-amber-300 text-amber-950 px-2 py-0.5 rounded-full inline-block w-fit">⭐ ¡CASILLERO DE MEDALLA!</span>
+                        </div>
                     </div>
                 </div>
                 <!-- Countdown -->
@@ -1501,9 +1417,17 @@
 
             <!-- Modal Body (Desplazamiento interno seguro sin desbordar pantalla) -->
             <div class="p-4 sm:p-5 flex flex-col gap-2.5 sm:gap-3 overflow-y-auto flex-1 min-h-0 bg-slate-900">
-                <div class="flex items-center justify-between text-xs font-bold text-slate-400 shrink-0">
+                <div class="flex items-center justify-between gap-2 text-xs font-bold text-slate-400 shrink-0 flex-wrap">
                     <span id="q-player-turn">Turno de: <strong>Ger</strong></span>
-                    <span id="q-grade-tag" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-sky-400 border border-slate-700 text-[11px] font-bold">6.° Grado · 39 restantes</span>
+                    <div class="flex items-center gap-1.5">
+                        <span id="q-difficulty-badge" class="px-2 py-0.5 rounded-full border text-[10px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border-emerald-400/50">Media</span>
+                        <span id="q-grade-tag" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-sky-400 border border-slate-700 text-[11px] font-bold">Trivia Fana · 4 restantes</span>
+                    </div>
+                </div>
+
+                <!-- Soporte opcional de imagen / escudo / silueta -->
+                <div id="q-media-container" class="hidden rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950/70 p-2 items-center justify-center shrink-0">
+                    <img id="q-media-img" src="" alt="" class="max-h-36 sm:max-h-44 w-auto object-contain rounded-xl"/>
                 </div>
 
                 <div class="flex items-start justify-between gap-3 shrink-0">
@@ -1537,9 +1461,10 @@
             <span class="text-6xl animate-bounce">🏆</span>
             <h2 class="font-black text-2xl text-amber-700">¡TENEMOS UN CAMPEÓN!</h2>
             <div class="w-full bg-amber-50 p-4 rounded-2xl border border-amber-200 flex flex-col items-center">
-                <span id="winner-avatar" class="text-4xl mb-1">🐻</span>
+                <div id="winner-avatar" class="w-14 h-14 mb-1 flex items-center justify-center text-4xl">🏆</div>
                 <h3 id="winner-name" class="font-black text-xl text-slate-800">Ger</h3>
-                <p id="winner-grade-sub" class="text-xs font-bold text-slate-500 mt-1">¡Conquistó el tablero de Desafío Pop!</p>
+                <span id="winner-club-badge" class="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-800 text-white mt-1">Hincha</span>
+                <p id="winner-grade-sub" class="text-xs font-bold text-slate-500 mt-1">¡Conquistó el tablero de Trivia Fana!</p>
             </div>
             <div id="winner-badges-show" class="flex items-center justify-center gap-2 py-2"></div>
             <button id="btn-play-again" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-base uppercase shadow-md transition-all cursor-pointer" type="button">
@@ -1580,15 +1505,15 @@
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div class="flex items-center gap-2">
                     <span class="text-2xl">📖</span>
-                    <h3 class="font-black text-lg text-blue-700">Reglas de Desafío Pop</h3>
+                    <h3 class="font-black text-lg text-blue-700">Reglas de Trivia Fana</h3>
                 </div>
                 <button id="btn-close-rules" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold cursor-pointer">✕</button>
             </div>
             <div class="flex flex-col gap-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                <p><strong>1. Elegí tus 5 Temáticas:</strong> Antes de comenzar, seleccioná exactamente 5 de las 10 categorías populares (Fútbol, F1, Música, Cine, Gaming, Deportes, Ciencia, Hitos, Cultura Pop y Gastronomía). El tablero y las medallas se adaptan automáticamente.</p>
+                <p><strong>1. Elegí tu Club:</strong> Antes de comenzar, cada jugador elige su club de fútbol y responde preguntas exclusivas sobre la historia, ídolos, clásicos, mística y datos raros de su propio equipo.</p>
                 <p><strong>2. Turnos y Dado 3D:</strong> En tu turno hacé clic en el dado 3D o en "¡TIRAR DADO!" para avanzar por el circuito de 26 casilleros.</p>
-                <p><strong>3. Casilleros Corona (👑) y Comodín (🃏):</strong> En los casilleros corona ganás la <strong>Medalla</strong> de esa temática al acertar. En Comodín elegís libremente sobre cuál de las 5 temáticas responder. Además, cada 300 puntos canjeás una medalla extra.</p>
-                <p><strong>4. Meta:</strong> El primer jugador o equipo que consiga las medallas objetivo (4 en partida normal o 2 en rápida) gana el Desafío Pop.</p>
+                <p><strong>3. Casilleros Corona (👑) y Comodín (🃏):</strong> En los casilleros corona ganás la <strong>Medalla</strong> de esa categoría al acertar. En Comodín elegís libremente sobre cuál de las 5 categorías responder. Además, cada 300 puntos canjeás una medalla extra.</p>
+                <p><strong>4. Meta:</strong> El primer jugador o equipo que consiga las medallas objetivo (4 en partida normal o 2 en rápida) gana Trivia Fana.</p>
             </div>
             <button id="btn-rules-got-it" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md cursor-pointer mt-1">
                 ¡Entendido, vamos a jugar! 🚀
@@ -1604,7 +1529,7 @@
                 <div class="flex items-center gap-2.5">
                     <span class="text-2xl p-2 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">📲</span>
                     <div>
-                        <h3 class="font-black text-lg text-white">Compartir Desafío Pop</h3>
+                        <h3 class="font-black text-lg text-white">Compartir Trivia Fana</h3>
                         <p class="text-xs text-slate-400 font-medium">Jugá gratis desde cualquier celular o PC</p>
                     </div>
                 </div>
@@ -1624,7 +1549,7 @@
                     <span>Escanear código QR con la cámara del celular</span>
                 </div>
                 <div class="bg-white p-2.5 rounded-2xl shadow-inner border-2 border-cyan-400/40">
-                    <img id="share-qr-image" src="" alt="Código QR Desafío Pop" class="w-40 h-40 sm:w-44 sm:h-44 object-contain rounded-lg">
+                    <img id="share-qr-image" src="" alt="Código QR Trivia Fana" class="w-40 h-40 sm:w-44 sm:h-44 object-contain rounded-lg">
                 </div>
                 <span class="text-[11px] text-slate-400 font-semibold text-center">
                     Ideal para jugar con amigos o en familia desde cualquier pantalla
@@ -1662,7 +1587,12 @@
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
     <script src="firebase-config.js"></script>
-    <script src="questions.js"></script>
+    <script src="clubs/registry.js"></script>
+    <script src="clubs/boca.js"></script>
+    <script src="clubs/river.js"></script>
+    <script src="clubs/independiente.js"></script>
+    <script src="clubs/racing.js"></script>
+    <script src="clubs/sanlorenzo.js"></script>
     <script src="game.js"></script>
 <script src="multiplayer.js"></script>
     <!-- MODAL: CONFIGURACIÓN FIREBASE (OPCIONAL/ASISTIDA) -->
@@ -1760,7 +1690,7 @@
                     <span class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-3xl shadow-inner border border-white/30">🏆</span>
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="text-xs bg-white/25 px-2.5 py-0.5 rounded-full font-black uppercase tracking-wider">¡Gran Racha Pop!</span>
+                            <span class="text-xs bg-white/25 px-2.5 py-0.5 rounded-full font-black uppercase tracking-wider">¡Gran Racha Futbolera!</span>
                         </div>
                         <h3 class="text-xl sm:text-2xl font-black tracking-tight mt-0.5">¡300 PUNTOS ACUMULADOS!</h3>
                     </div>

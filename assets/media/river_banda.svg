@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Camiseta blanca con banda roja diagonal">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <clipPath id="shirtClip">
+      <path d="M45 12 L62 6 C68 14 82 14 88 6 L105 12 L142 36 L128 66 L110 56 L110 134 L40 134 L40 56 L22 66 L8 36 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="240" height="180" rx="16" fill="url(#bg)"/>
+  <g transform="translate(45,18)">
+    <path d="M45 12 L62 6 C68 14 82 14 88 6 L105 12 L142 36 L128 66 L110 56 L110 134 L40 134 L40 56 L22 66 L8 36 Z" fill="#f8fafc"/>
+    <g clip-path="url(#shirtClip)">
+      <polygon points="32,8 56,8 122,134 98,134" fill="#d90429"/>
+    </g>
+    <path d="M45 12 L62 6 C68 14 82 14 88 6 L105 12 L142 36 L128 66 L110 56 L110 134 L40 134 L40 56 L22 66 L8 36 Z" fill="none" stroke="#d90429" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+</svg>

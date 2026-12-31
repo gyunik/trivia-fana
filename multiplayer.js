@@ -1,5 +1,5 @@
 // ==========================================================================
-// DESAFÍO POP - MÓDULO MULTIJUGADOR ONLINE (FIREBASE REALTIME DATABASE)
+// TRIVIA FANA - MÓDULO MULTIJUGADOR ONLINE (FIREBASE REALTIME DATABASE)
 // ==========================================================================
 
 class MultiplayerManager {
@@ -10,10 +10,11 @@ class MultiplayerManager {
         this.myPlayerId = '';
         this.isHost = false;
         this.playerName = 'Cami';
-        this.playerAvatar = '😎';
-        this.selectedTopics = (typeof DEFAULT_SELECTED_TOPICS !== 'undefined')
-            ? [...DEFAULT_SELECTED_TOPICS]
-            : ['futbol', 'f1', 'musica', 'cine', 'gaming'];
+        this.hostClubId = (typeof CLUBS_LIST !== 'undefined' && CLUBS_LIST[0]) ? CLUBS_LIST[0].id : 'boca';
+        this.guestClubId = (typeof CLUBS_LIST !== 'undefined' && CLUBS_LIST[1]) ? CLUBS_LIST[1].id : 'river';
+        this.selectedTopics = (typeof DEFAULT_FANA_CATEGORIES !== 'undefined')
+            ? [...DEFAULT_FANA_CATEGORIES]
+            : ['historia', 'idolos', 'clasicos', 'mistica', 'datos'];
         this.targetPlayers = 2;
         this.playersInRoom = [];
         this.roomRef = null;
@@ -24,6 +25,7 @@ class MultiplayerManager {
 
         this.initDOM();
         this.bindEvents();
+        this.renderClubSelectors();
         this.renderOnlineTopicsGrid();
         this.checkURLParams();
         this.loadStoredFirebaseConfig();
@@ -45,16 +47,15 @@ class MultiplayerManager {
 
         // Host Inputs
         this.hostNameInput = document.getElementById('host-player-name');
-        this.hostAvatarSelector = document.getElementById('host-avatar-selector');
+        this.hostClubSelector = document.getElementById('host-club-selector');
         this.onlineTopicsGrid = document.getElementById('online-topics-grid');
         this.onlineTopicsCounter = document.getElementById('online-topics-counter');
-        this.btnOnlineRandomTopics = document.getElementById('btn-online-random-topics');
         this.btnDoCreateRoom = document.getElementById('btn-do-create-room');
 
         // Guest Inputs
         this.joinCodeInput = document.getElementById('join-room-code-input');
         this.guestNameInput = document.getElementById('guest-player-name');
-        this.guestAvatarSelector = document.getElementById('guest-avatar-selector');
+        this.guestClubSelector = document.getElementById('guest-club-selector');
         this.btnDoJoinRoom = document.getElementById('btn-do-join-room');
 
         // Waiting Room Elements
@@ -95,42 +96,7 @@ class MultiplayerManager {
             this.tabJoinRoom.addEventListener('click', () => this.switchOnlineTab('join'));
         }
 
-        // 3. Avatar selector (Host)
-        if (this.hostAvatarSelector) {
-            this.hostAvatarSelector.querySelectorAll('.avatar-opt').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    this.hostAvatarSelector.querySelectorAll('.avatar-opt').forEach(b => {
-                        b.classList.remove('active', 'border-2', 'border-indigo-600', 'bg-indigo-50', 'shadow-xs');
-                        b.classList.add('border', 'border-slate-200', 'bg-white');
-                    });
-                    btn.classList.add('active', 'border-2', 'border-indigo-600', 'bg-indigo-50', 'shadow-xs');
-                    btn.classList.remove('border-slate-200', 'bg-white');
-                    this.playerAvatar = btn.dataset.avatar;
-                });
-            });
-        }
-
-        // 4. Avatar selector (Guest)
-        if (this.guestAvatarSelector) {
-            this.guestAvatarSelector.querySelectorAll('.avatar-opt').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    this.guestAvatarSelector.querySelectorAll('.avatar-opt').forEach(b => {
-                        b.classList.remove('active', 'border-2', 'border-emerald-600', 'bg-emerald-50', 'shadow-xs');
-                        b.classList.add('border', 'border-slate-200', 'bg-white');
-                    });
-                    btn.classList.add('active', 'border-2', 'border-emerald-600', 'bg-emerald-50', 'shadow-xs');
-                    btn.classList.remove('border-slate-200', 'bg-white');
-                    this.playerAvatar = btn.dataset.avatar;
-                });
-            });
-        }
-
-        // 5. Botón "Al azar" para las 5 temáticas online
-        if (this.btnOnlineRandomTopics) {
-            this.btnOnlineRandomTopics.addEventListener('click', () => this.randomizeOnlineTopics());
-        }
-
-        // 5b. Cantidad de Participantes Online (2, 3 o 4)
+        // 3. Cantidad de Participantes Online (2, 3 o 4)
         document.querySelectorAll('.online-count-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.online-count-btn').forEach(b => {
@@ -192,7 +158,7 @@ class MultiplayerManager {
     }
 
     loadStoredFirebaseConfig() {
-        const stored = localStorage.getItem('carrera_firebase_config');
+        const stored = localStorage.getItem('trivia_fana_firebase_config');
         if (stored) {
             try {
                 const conf = JSON.parse(stored);
@@ -233,7 +199,7 @@ class MultiplayerManager {
         this.firebaseModal.classList.add('flex');
 
         // Prellenar si hay algo guardado
-        const stored = localStorage.getItem('carrera_firebase_config');
+        const stored = localStorage.getItem('trivia_fana_firebase_config');
         if (stored) {
             try {
                 const conf = JSON.parse(stored);
@@ -262,13 +228,13 @@ class MultiplayerManager {
 
         const config = {
             apiKey: apiKey,
-            authDomain: `${projId || 'carrera'}.firebaseapp.com`,
+            authDomain: `${projId || 'trivia-fana'}.firebaseapp.com`,
             databaseURL: dbUrl,
-            projectId: projId || 'carrera-del-saber',
-            storageBucket: `${projId || 'carrera'}.appspot.com`
+            projectId: projId || 'trivia-fana',
+            storageBucket: `${projId || 'trivia-fana'}.appspot.com`
         };
 
-        localStorage.setItem('carrera_firebase_config', JSON.stringify(config));
+        localStorage.setItem('trivia_fana_firebase_config', JSON.stringify(config));
 
         try {
             if (typeof firebase !== 'undefined') {
@@ -365,95 +331,84 @@ class MultiplayerManager {
         }
     }
 
+    renderClubSelectors() {
+        const clubs = (typeof CLUBS_LIST !== 'undefined') ? CLUBS_LIST : [];
+        const renderGroup = (container, selectedId, accentColorClass, onPick) => {
+            if (!container || clubs.length === 0) return;
+            container.innerHTML = clubs.map(c => {
+                const isSelected = c.id === selectedId;
+                return `
+                    <button type="button" class="club-opt p-2 rounded-xl border-2 ${isSelected ? accentColorClass : 'border-slate-200 bg-white hover:border-slate-300'} flex items-center gap-2 text-left transition-all cursor-pointer" data-club-id="${c.id}">
+                        <span class="w-7 h-7 shrink-0 flex items-center justify-center">${c.crestSvg}</span>
+                        <div class="min-w-0">
+                            <div class="text-xs font-black text-slate-800 truncate">${c.shortName}</div>
+                            <div class="h-1.5 w-8 rounded-full mt-0.5" style="background:${c.colors.gradient};"></div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            container.querySelectorAll('.club-opt').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    onPick(btn.dataset.clubId);
+                    if (window.game && window.game.audio) window.game.audio.playClack(380, 0.04);
+                    this.renderClubSelectors();
+                });
+            });
+        };
+
+        renderGroup(this.hostClubSelector, this.hostClubId, 'border-indigo-600 bg-indigo-50 ring-2 ring-indigo-500/40 shadow-xs', (id) => {
+            this.hostClubId = id;
+        });
+        renderGroup(this.guestClubSelector, this.guestClubId, 'border-emerald-600 bg-emerald-50 ring-2 ring-emerald-500/40 shadow-xs', (id) => {
+            this.guestClubId = id;
+        });
+    }
+
     generateRoomCode() {
-        const words = ['AMIS', 'LUNA', 'SOLS', 'SABER', 'RAYO', 'ESTU', 'CLUB', 'TEAM', 'NUBE', 'ALFA', 'CHIC', 'DUEL'];
+        const words = ['FANA', 'GOLA', 'COPA', 'CLUB', 'CRAC', 'HINC', 'BOCA', 'RIVE', 'ROJO', 'ACAD', 'CICL', 'DIEZ'];
         return words[Math.floor(Math.random() * words.length)];
-    }
-
-    toggleOnlineTopic(topicId) {
-        const idx = this.selectedTopics.indexOf(topicId);
-        if (idx !== -1) {
-            this.selectedTopics.splice(idx, 1);
-            if (window.game && window.game.audio) window.game.audio.playClack(260, 0.03);
-        } else {
-            if (this.selectedTopics.length >= 5) {
-                if (this.onlineTopicsCounter) {
-                    this.onlineTopicsCounter.classList.add('animate-bounce');
-                    setTimeout(() => this.onlineTopicsCounter.classList.remove('animate-bounce'), 500);
-                }
-                return;
-            }
-            this.selectedTopics.push(topicId);
-            if (window.game && window.game.audio) window.game.audio.playClack(420, 0.035);
-        }
-        this.renderOnlineTopicsGrid();
-    }
-
-    randomizeOnlineTopics() {
-        if (typeof TOPICS_LIST === 'undefined') return;
-        const pool = [...TOPICS_LIST].map(t => t.id);
-        for (let i = pool.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [pool[i], pool[j]] = [pool[j], pool[i]];
-        }
-        this.selectedTopics = pool.slice(0, 5);
-        if (window.game && window.game.audio) window.game.audio.playDingSuccess();
-        this.renderOnlineTopicsGrid();
     }
 
     renderOnlineTopicsGrid() {
         if (!this.onlineTopicsGrid || typeof TOPICS_LIST === 'undefined') return;
 
-        const count = this.selectedTopics.length;
-        const isReady = count === 5;
+        this.selectedTopics = (typeof DEFAULT_FANA_CATEGORIES !== 'undefined')
+            ? [...DEFAULT_FANA_CATEGORIES]
+            : TOPICS_LIST.slice(0, 5).map(t => t.id);
 
         this.onlineTopicsGrid.innerHTML = '';
-        TOPICS_LIST.forEach(topic => {
-            const selected = this.selectedTopics.includes(topic.id);
-            const isMaxedOut = !selected && count >= 5;
-
-            const card = document.createElement('button');
-            card.type = 'button';
+        TOPICS_LIST.slice(0, 5).forEach(topic => {
+            const card = document.createElement('div');
             card.dataset.topicId = topic.id;
             card.style.setProperty('--topic-neon', topic.neonHex);
-            card.style.setProperty('--topic-glow', `${topic.neonHex}88`);
-            card.className = `topic-card ${selected ? 'is-selected' : ''} ${isMaxedOut ? 'opacity-50 hover:opacity-80' : ''} rounded-xl p-2.5 text-left relative cursor-pointer flex flex-col justify-between gap-1.5 select-none`;
+            card.style.setProperty('--topic-glow', `${topic.neonHex}66`);
+            card.className = 'topic-card is-selected rounded-xl p-2.5 text-left relative flex flex-col justify-between gap-1.5 select-none';
 
             card.innerHTML = `
                 <div class="flex items-center justify-between gap-1">
                     <span class="w-8 h-8 rounded-lg flex items-center justify-center text-lg shadow-inner shrink-0" style="background: linear-gradient(135deg, ${topic.gradientFrom}, ${topic.gradientTo});">
                         ${topic.emoji}
                     </span>
-                    <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black transition-all shrink-0 ${selected ? 'text-slate-950 shadow-sm' : 'bg-slate-800 text-slate-500 border border-slate-700'}" style="${selected ? `background:${topic.neonHex};` : ''}">
-                        ${selected ? '✓' : '+'}
+                    <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black shrink-0 text-slate-950 shadow-sm" style="background:${topic.neonHex};">
+                        ✓
                     </span>
                 </div>
                 <span class="font-black text-[11px] text-white leading-tight line-clamp-2">${topic.name}</span>
             `;
-
-            card.addEventListener('click', () => this.toggleOnlineTopic(topic.id));
             this.onlineTopicsGrid.appendChild(card);
         });
 
         if (this.onlineTopicsCounter) {
-            this.onlineTopicsCounter.textContent = `Seleccionadas: ${count} / 5`;
-            this.onlineTopicsCounter.className = isReady
-                ? 'text-[11px] font-black px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
-                : 'text-[11px] font-black px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40';
+            this.onlineTopicsCounter.textContent = '5 Categorías Activas';
+            this.onlineTopicsCounter.className = 'text-[11px] font-black px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
         }
 
         if (this.btnDoCreateRoom) {
-            this.btnDoCreateRoom.disabled = !isReady;
-            if (isReady) {
-                this.btnDoCreateRoom.classList.remove('opacity-50', 'cursor-not-allowed', 'grayscale');
-                this.btnDoCreateRoom.classList.add('cursor-pointer');
-                this.btnDoCreateRoom.innerHTML = '<span>✨</span><span>Crear Sala y Obtener Código</span>';
-            } else {
-                this.btnDoCreateRoom.classList.add('opacity-50', 'cursor-not-allowed', 'grayscale');
-                this.btnDoCreateRoom.classList.remove('cursor-pointer');
-                const missing = 5 - count;
-                this.btnDoCreateRoom.innerHTML = `<span>🎯</span><span>Elegí ${missing} temática${missing === 1 ? '' : 's'} más (${count}/5)</span>`;
-            }
+            this.btnDoCreateRoom.disabled = false;
+            this.btnDoCreateRoom.classList.remove('opacity-50', 'cursor-not-allowed', 'grayscale');
+            this.btnDoCreateRoom.classList.add('cursor-pointer');
+            this.btnDoCreateRoom.innerHTML = '<span>✨</span><span>Crear Sala y Obtener Código</span>';
         }
     }
 
@@ -461,11 +416,6 @@ class MultiplayerManager {
     // CREAR SALA (HOST)
     // =========================================================================
     async handleCreateRoom() {
-        if (this.selectedTopics.length !== 5) {
-            alert('Por favor seleccioná exactamente 5 temáticas antes de crear la sala.');
-            return;
-        }
-
         const name = this.hostNameInput ? this.hostNameInput.value.trim() || 'Cami' : 'Cami';
         this.playerName = name;
         this.isHost = true;
@@ -475,7 +425,7 @@ class MultiplayerManager {
         // Verificar si Firebase está activo
         if (typeof realtimeDb !== 'undefined' && realtimeDb) {
             try {
-                this.roomRef = realtimeDb.ref(`rooms/${this.roomCode}`);
+                this.roomRef = realtimeDb.ref(`trivia_fana_rooms/${this.roomCode}`);
                 
                 const roomData = {
                     code: this.roomCode,
@@ -488,8 +438,9 @@ class MultiplayerManager {
                         [this.myPlayerId]: {
                             id: this.myPlayerId,
                             name: this.playerName,
-                            avatar: this.playerAvatar,
+                            clubId: this.hostClubId || 'boca',
                             isHost: true,
+                            joinedAt: firebase.database.ServerValue.TIMESTAMP,
                             position: 0,
                             badges: [],
                             score: 0,
@@ -516,7 +467,7 @@ class MultiplayerManager {
             // Modo Demo / Simulación local si Firebase aún no fue configurado
             console.log("ℹ️ Creando sala en modo Demo (Firebase no configurado aún)");
             this.playersInRoom = [
-                { id: this.myPlayerId, name: this.playerName, avatar: this.playerAvatar, isHost: true }
+                { id: this.myPlayerId, name: this.playerName, clubId: this.hostClubId || 'boca', isHost: true }
             ];
             this.showFirebaseNotice();
         }
@@ -545,7 +496,7 @@ class MultiplayerManager {
 
         if (typeof realtimeDb !== 'undefined' && realtimeDb) {
             try {
-                this.roomRef = realtimeDb.ref(`rooms/${this.roomCode}`);
+                this.roomRef = realtimeDb.ref(`trivia_fana_rooms/${this.roomCode}`);
                 const snapshot = await this.roomRef.once('value');
 
                 if (!snapshot.exists()) {
@@ -576,8 +527,9 @@ class MultiplayerManager {
                 const playerData = {
                     id: this.myPlayerId,
                     name: this.playerName,
-                    avatar: this.playerAvatar,
+                    clubId: this.guestClubId || 'river',
                     isHost: false,
+                    joinedAt: firebase.database.ServerValue.TIMESTAMP,
                     position: 0,
                     badges: [],
                     score: 0,
@@ -598,8 +550,8 @@ class MultiplayerManager {
         } else {
             // Modo Demo
             this.playersInRoom = [
-                { id: 'p_host', name: 'Cami', avatar: '🐬', isHost: true },
-                { id: this.myPlayerId, name: this.playerName, avatar: this.playerAvatar, isHost: false }
+                { id: 'p_host', name: 'Cami', clubId: this.hostClubId || 'boca', isHost: true },
+                { id: this.myPlayerId, name: this.playerName, clubId: this.guestClubId || 'river', isHost: false }
             ];
             this.showFirebaseNotice();
         }
@@ -623,9 +575,13 @@ class MultiplayerManager {
 
             const room = snapshot.val();
             
-            // 1. Actualizar lista de jugadores
+            // 1. Actualizar lista de jugadores (siempre Anfitrión primero, luego por orden de llegada)
             if (room.players) {
-                this.playersInRoom = Object.values(room.players);
+                this.playersInRoom = Object.values(room.players).sort((a, b) => {
+                    if (a.isHost && !b.isHost) return -1;
+                    if (!a.isHost && b.isHost) return 1;
+                    return (a.joinedAt || 0) - (b.joinedAt || 0) || String(a.id).localeCompare(String(b.id));
+                });
                 if (room.targetPlayers) this.roomTargetPlayers = room.targetPlayers;
 
                 // Sincronizar jugadores de window.game en tiempo real durante la partida
@@ -635,8 +591,9 @@ class MultiplayerManager {
                         if (localP) {
                             if (rp.score !== undefined) localP.score = rp.score;
                             if (Array.isArray(rp.badges)) localP.badges = new Set(rp.badges);
-                            // Sincronizar posicion sin reiniciar el peon local a 0
-                            if (rp.position !== undefined && !window.game.isMoving) {
+                            // Sincronizar posicion sin adelantar ni pisar la animacion remota del dado
+                            const isRemoteRolling = room.gameState && room.gameState.action === 'diceRoll' && room.gameState.rollerId === rp.id;
+                            if (rp.position !== undefined && !window.game.isMoving && !isRemoteRolling) {
                                 if (localP.id !== this.myPlayerId) {
                                     localP.position = rp.position;
                                 } else if (rp.position !== localP.position && !window.game.isRolling) {
@@ -678,7 +635,7 @@ class MultiplayerManager {
         if (!this.isHost) return;
 
         if (this.playersInRoom.length < 2) {
-            alert('¡Esperá a que se una al menos un amigo para comenzar la carrera!');
+            alert('¡Esperá a que se una al menos un amigo para comenzar la partida!');
             return;
         }
 
@@ -733,41 +690,40 @@ class MultiplayerManager {
             btnExit.classList.add('flex');
         }
 
-        // Configurar jugadores de CarreraDelSaberApp con los jugadores online
-        const avatarsList = ['😎', '🎸', '🔥', '👑', '🎧', '🏆', '⚡', '🥷'];
-        const avatarBgs = [
-            'bg-cyan-100 border-2 border-cyan-300',
-            'bg-amber-100 border-2 border-amber-300',
-            'bg-pink-100 border-2 border-pink-300',
-            'bg-orange-100 border-2 border-orange-300',
-            'bg-yellow-100 border-2 border-yellow-300',
-            'bg-red-100 border-2 border-red-300',
-            'bg-purple-100 border-2 border-purple-300',
-            'bg-emerald-100 border-2 border-emerald-300'
-        ];
-        const tokenGradients = [
-            'from-cyan-500 to-sky-400',
-            'from-amber-500 to-yellow-400',
-            'from-pink-500 to-rose-400',
-            'from-orange-500 to-amber-500',
-            'from-yellow-400 to-amber-500',
-            'from-red-500 to-rose-400',
-            'from-purple-500 to-indigo-400',
-            'from-emerald-500 to-teal-400'
-        ];
+        // Configurar jugadores de Trivia Fana respetando playerOrder (Anfitrión primero) y asignando kits
+        const orderIds = (room && room.gameState && Array.isArray(room.gameState.playerOrder))
+            ? room.gameState.playerOrder
+            : this.playersInRoom.map(p => p.id);
+        const orderedPlayers = [...this.playersInRoom].sort((a, b) => {
+            const ia = orderIds.indexOf(a.id);
+            const ib = orderIds.indexOf(b.id);
+            return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+        });
+        const allClubIds = orderedPlayers.map(p => p.clubId || 'boca');
 
-        window.game.players = this.playersInRoom.map((p, idx) => ({
-            id: p.id,
-            name: p.name,
-            avatar: p.avatar || avatarsList[idx % avatarsList.length],
-            avatarBg: avatarBgs[idx % avatarBgs.length],
-            tokenGradient: tokenGradients[idx % tokenGradients.length],
-            position: p.position || 0,
-            badges: new Set(p.badges || []),
-            score: p.score || 0
-        }));
+        window.game.players = orderedPlayers.map((p, idx) => {
+            const resolved = window.game.resolvePlayerClubData(idx, allClubIds[idx], allClubIds);
+            const club = resolved ? resolved.club : null;
+            const kit = resolved ? resolved.kit : null;
+            return {
+                id: p.id,
+                name: p.name,
+                clubId: club ? club.id : (p.clubId || 'boca'),
+                clubName: club ? club.name : 'Club',
+                clubShort: club ? club.shortName : 'Club',
+                clubCrestSvg: club ? club.crestSvg : '⚽',
+                clubColors: club ? club.colors : null,
+                kit: kit,
+                avatar: '⚽',
+                position: p.position || 0,
+                badges: new Set(p.badges || []),
+                score: p.score || 0
+            };
+        });
 
         window.game.currentPlayerIndex = 0;
+        window.game.round = 1;
+        window.game.usedQuestions.clear();
         window.game.isOnline = true;
         window.game.myPlayerId = this.myPlayerId;
         window.game.onlineManager = this;
@@ -852,19 +808,14 @@ class MultiplayerManager {
     sendDiceRoll(diceValue) {
         if (!this.roomRef) return;
         const roller = window.game ? window.game.players[window.game.currentPlayerIndex] : null;
-        const targetPos = roller ? (roller.position + diceValue) % 26 : 0;
+        const startPos = roller ? roller.position : 0;
+        const targetPos = (startPos + diceValue) % 26;
 
-        // 1. Persistir inmediatamente la nueva casilla en Firebase para que no se reinicie a 0
-        if (roller && roller.id === this.myPlayerId) {
-            this.roomRef.child(`players/${this.myPlayerId}`).update({
-                position: targetPos
-            });
-        }
-
-        // 2. Transmitir el tiro a los demas dispositivos
+        // Transmitir el tiro sin adelantar la posición final antes de que termine la animación
         this.roomRef.child('gameState').update({
             action: 'diceRoll',
             diceValue: diceValue,
+            startPosition: startPos,
             targetPosition: targetPos,
             rollerId: roller ? roller.id : this.myPlayerId,
             rollerName: roller ? roller.name : this.playerName,
@@ -887,10 +838,14 @@ class MultiplayerManager {
             activeQuestion: {
                 playerId: this.myPlayerId,
                 playerName: player ? player.name : this.playerName,
-                playerAvatar: player ? player.avatar : this.playerAvatar,
+                clubId: player ? player.clubId : (this.isHost ? this.hostClubId : this.guestClubId),
+                clubName: player ? player.clubName : 'Club',
+                kitLabel: player && player.kit ? player.kit.label : 'Titular',
                 category: tile.cat,
                 categoryLabel: tile.label,
                 categoryIcon: tile.icon,
+                difficulty: question.difficulty || 'media',
+                media: question.media || null,
                 questionText: question.question,
                 star: !!tile.star,
                 status: 'answering',
@@ -946,7 +901,7 @@ class MultiplayerManager {
             this.lastHandledRollTimestamp = gameState.rollTimestamp;
             if (gameState.rollerId !== this.myPlayerId) {
                 console.log(`Jugador remoto (${gameState.rollerName}) tiró el dado: ${gameState.diceValue}`);
-                window.game.showRemoteRoll(gameState.rollerId, gameState.diceValue);
+                window.game.showRemoteRoll(gameState.rollerId, gameState.diceValue, gameState.startPosition);
             }
         }
 
@@ -1045,7 +1000,7 @@ class MultiplayerManager {
         if (this.btnShareWhatsApp) {
             const currentURL = window.location.origin + window.location.pathname;
             const inviteURL = `${currentURL}?sala=${this.roomCode}`;
-            const msg = encodeURIComponent(`¡Hola! Te invito a jugar a Desafío Pop ⚡🎲\nUnite desde este link: ${inviteURL}\nO ingresá el código de sala: ${this.roomCode}`);
+            const msg = encodeURIComponent(`¡Hola! Te invito a jugar a Trivia Fana ⚽🎲\nUnite desde este link: ${inviteURL}\nO ingresá el código de sala: ${this.roomCode}`);
             this.btnShareWhatsApp.href = `https://api.whatsapp.com/send?text=${msg}`;
         }
 
@@ -1065,21 +1020,36 @@ class MultiplayerManager {
                 this.waitingPlayersGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
             }
 
+            const allClubIds = this.playersInRoom.map(p => p.clubId || 'boca');
+
             for (let i = 0; i < maxSlots; i++) {
                 const player = this.playersInRoom[i];
                 if (player) {
+                    const resolved = (window.game && typeof window.game.resolvePlayerClubData === 'function')
+                        ? window.game.resolvePlayerClubData(i, player.clubId || 'boca', allClubIds)
+                        : null;
+                    const club = resolved ? resolved.club : null;
+                    const kit = resolved ? resolved.kit : null;
+                    const ringHex = kit && kit.playerRing ? kit.playerRing.ringHex : '#38bdf8';
+                    const slotLabel = kit && kit.playerRing ? kit.playerRing.slotLabel : `J${i + 1}`;
+                    const crestHtml = club ? club.crestSvg : '⚽';
+                    const kitBg = kit ? kit.gradient : 'linear-gradient(135deg,#4f46e5,#3730a3)';
+                    const clubTag = club ? `${club.name} · ${kit ? kit.label : 'Titular'}` : 'Club';
+
                     html += `
-                        <div class="p-3.5 rounded-2xl bg-indigo-50 border-2 border-indigo-300 flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-xs">
-                                ${player.avatar || '🐬'}
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border-2 flex items-center gap-3" style="border-color:${ringHex};">
+                            <div class="w-12 h-12 rounded-xl p-1.5 flex items-center justify-center shadow-xs relative shrink-0" style="background:${kitBg}; border: 2px solid ${ringHex};">
+                                <span class="w-8 h-8 flex items-center justify-center">${crestHtml}</span>
+                                <span class="absolute -top-1.5 -left-1.5 px-1 rounded-full text-[8px] font-black text-slate-950" style="background:${ringHex};">${slotLabel}</span>
                             </div>
-                            <div class="flex flex-col flex-1">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="font-black text-slate-800 text-sm">${player.name}</span>
+                            <div class="flex flex-col flex-1 min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="font-black text-slate-800 text-sm truncate">${player.name}</span>
                                     ${player.isHost ? '<span class="text-[9px] font-black uppercase bg-indigo-200 text-indigo-800 px-1.5 py-0.5 rounded-md">Anfitrión</span>' : ''}
                                     ${player.id === this.myPlayerId ? '<span class="text-[9px] font-bold text-slate-500">(Vos)</span>' : ''}
                                 </div>
-                                <span class="text-[11px] font-bold text-emerald-600 flex items-center gap-1 mt-0.5">
+                                <span class="text-[11px] font-extrabold text-slate-600 truncate">${clubTag}</span>
+                                <span class="text-[10px] font-bold text-emerald-600 flex items-center gap-1 mt-0.5">
                                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Conectado
                                 </span>
                             </div>

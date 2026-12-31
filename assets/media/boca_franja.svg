@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Camiseta azul y oro con franja horizontal">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="180" rx="16" fill="url(#bg)"/>
+  <g transform="translate(45,18)">
+    <path d="M45 12 L62 6 C68 14 82 14 88 6 L105 12 L142 36 L128 66 L110 56 L110 134 L40 134 L40 56 L22 66 L8 36 Z" fill="#00338d" stroke="#ffd100" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="40" y="54" width="70" height="28" fill="#ffd100"/>
+    <path d="M62 6 C68 16 82 16 88 6" fill="none" stroke="#ffd100" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

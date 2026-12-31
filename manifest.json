@@ -1,7 +1,7 @@
 {
-  "name": "Desafío Pop",
-  "short_name": "Desafío Pop",
-  "description": "Juego interactivo de trivia con 10 temáticas populares de entretenimiento, tablero 3D y multijugador online",
+  "name": "Trivia Fana",
+  "short_name": "Trivia Fana",
+  "description": "Juego interactivo de trivia futbolera por clubes en tablero 3D con modo local y multijugador online",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f172a",

@@ -3,18 +3,18 @@
 // ==========================================================================
 // Para que tu hija y sus amigas jueguen en diferentes dispositivos:
 // 1. Entrá a https://console.firebase.google.com/ con tu cuenta de Google.
-// 2. Creá un proyecto gratuito (ej: "carrera-del-saber").
-// 3. Andá a "Compilación" > "Realtime Database" > "Crear base de datos" (Modo prueba).
+// 2. Creá un proyecto gratuito (ej: "trivia-fana").
+// 3. Andá a "Compilación" > "Realtime Database" > "Crear base de datos" (habilitando trivia_fana_rooms).
 // 4. Andá a Configuración del proyecto (el engranaje ⚙️) > "Tus apps" > Web </> y copiá tus datos acá:
 
 const FIREBASE_CONFIG = {
-    apiKey: "AIzaSyCrnGW3MmHetN1iw3UF-FbWR0H4r0-BdfE",
-    authDomain: "carrera-del-saber.firebaseapp.com",
-    databaseURL: "https://carrera-del-saber-default-rtdb.firebaseio.com",
-    projectId: "carrera-del-saber",
-    storageBucket: "carrera-del-saber.firebasestorage.app",
-    messagingSenderId: "485785049181",
-    appId: "1:485785049181:web:01be04e4a8cb3ffdad15b4"
+    apiKey: "AIzaSyCDY2KA3agVmz742gYfVSPpaL1zR4Tk-9E",
+    authDomain: "trivia-fana.firebaseapp.com",
+    databaseURL: "https://trivia-fana-default-rtdb.firebaseio.com",
+    projectId: "trivia-fana",
+    storageBucket: "trivia-fana.firebasestorage.app",
+    messagingSenderId: "58163056483",
+    appId: "1:58163056483:web:fe66deaaab1c066749cd56"
 };
 
 // Función para verificar si Firebase está configurado con claves reales

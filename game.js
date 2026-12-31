@@ -1,8 +1,7 @@
 // ==========================================================================
-// CARRERA DEL SABER - MOTOR PRINCIPAL DEL JUEGO
-// Rediseño Google Stitch 100% Interactivo:
+// TRIVIA FANA - MOTOR PRINCIPAL DEL JUEGO
 // Física 3D de Dados, Efectos de Partículas, Síntesis de Audio Web,
-// Tablero Perimetral Curricular y Banco Oficial de 600 Preguntas
+// Tablero Perimetral de 26 Casilleros y Trivia Futbolera por Clubes
 // ==========================================================================
 
 // --- SINTETIZADOR DE AUDIO WEB (Efectos Acústicos Sintetizados) ---
@@ -326,14 +325,14 @@ class CarreraDelSaberApp {
         this.confetti = new ConfettiCannon('confetti-canvas');
 
         // Estado de Configuración
-        this.selectedTopics = (typeof DEFAULT_SELECTED_TOPICS !== 'undefined')
-            ? [...DEFAULT_SELECTED_TOPICS]
-            : ['futbol', 'f1', 'musica', 'cine', 'gaming'];
+        this.selectedTopics = (typeof DEFAULT_FANA_CATEGORIES !== 'undefined')
+            ? [...DEFAULT_FANA_CATEGORIES]
+            : ['historia', 'idolos', 'clasicos', 'mistica', 'datos'];
         this.mode = 'individual'; // 'individual' o 'teams'
         this.playerCount = 2;
         this.winGoal = 'badges'; // 'badges' (4) o 'fast' (2)
         this.questionTimeLimit = 25; // 15, 25, 40 o 0 (sin límite)
-        this.playerAvatars = []; // Avatares personalizados por jugador
+        this.playerClubs = []; // IDs de club elegidos por jugador (pueden repetir)
 
         // Estado de Partida
         this.players = [];
@@ -478,32 +477,62 @@ class CarreraDelSaberApp {
         this.updateGradeLabels();
     }
 
+    resolvePlayerClubData(playerIndex, clubId, allClubIds) {
+        const fallbackClub = (typeof CLUBS_LIST !== 'undefined' && CLUBS_LIST[0]) ? CLUBS_LIST[0] : null;
+        const club = (typeof getClubById === 'function' ? getClubById(clubId) : null) || fallbackClub;
+        if (!club) return null;
+
+        let sameClubOccurrenceIndex = 0;
+        if (Array.isArray(allClubIds)) {
+            for (let j = 0; j < playerIndex; j++) {
+                if (allClubIds[j] === club.id) sameClubOccurrenceIndex++;
+            }
+        }
+
+        const kit = (typeof getClubKitForPlayer === 'function')
+            ? getClubKitForPlayer(club.id, sameClubOccurrenceIndex, playerIndex)
+            : {
+                id: 'titular',
+                label: 'Titular',
+                primary: club.colors.primary,
+                secondary: club.colors.secondary,
+                textColor: club.colors.textOnPrimary || '#ffffff',
+                gradient: club.colors.gradient,
+                stripeBg: club.colors.gradient,
+                playerRing: { slotLabel: `J${playerIndex + 1}`, ringHex: '#38bdf8', ringName: 'Celeste' }
+            };
+
+        return {
+            club,
+            kit,
+            sameClubOccurrenceIndex
+        };
+    }
+
     renderLocalTopicsGrid() {
         const grid = document.getElementById('local-topics-grid');
         if (!grid || typeof TOPICS_LIST === 'undefined') return;
 
-        const count = this.selectedTopics.length;
-        const isReady = count === 5;
+        // Las 5 categorías futboleras son fijas y parejas para todos los clubes
+        this.selectedTopics = (typeof DEFAULT_FANA_CATEGORIES !== 'undefined')
+            ? [...DEFAULT_FANA_CATEGORIES]
+            : TOPICS_LIST.slice(0, 5).map(t => t.id);
 
         grid.innerHTML = '';
-        TOPICS_LIST.forEach(topic => {
-            const selected = this.selectedTopics.includes(topic.id);
-            const isMaxedOut = !selected && count >= 5;
-
-            const card = document.createElement('button');
-            card.type = 'button';
+        TOPICS_LIST.slice(0, 5).forEach(topic => {
+            const card = document.createElement('div');
             card.dataset.topicId = topic.id;
             card.style.setProperty('--topic-neon', topic.neonHex);
-            card.style.setProperty('--topic-glow', `${topic.neonHex}88`);
-            card.className = `topic-card ${selected ? 'is-selected' : ''} ${isMaxedOut ? 'opacity-50 hover:opacity-80' : ''} rounded-2xl p-3 sm:p-3.5 text-left relative cursor-pointer flex flex-col justify-between gap-2 select-none`;
+            card.style.setProperty('--topic-glow', `${topic.neonHex}66`);
+            card.className = 'topic-card is-selected rounded-2xl p-3 sm:p-3.5 text-left relative flex flex-col justify-between gap-2 select-none';
 
             card.innerHTML = `
                 <div class="flex items-start justify-between gap-2">
                     <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-2xl shadow-inner shrink-0" style="background: linear-gradient(135deg, ${topic.gradientFrom}, ${topic.gradientTo});">
                         ${topic.emoji}
                     </span>
-                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black transition-all shrink-0 ${selected ? 'text-slate-950 shadow-md scale-105' : 'bg-slate-800 text-slate-500 border border-slate-700'}" style="${selected ? `background:${topic.neonHex};` : ''}">
-                        ${selected ? '✓' : '+'}
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 text-slate-950 shadow-md" style="background:${topic.neonHex};">
+                        ✓
                     </span>
                 </div>
                 <div class="min-w-0">
@@ -511,40 +540,24 @@ class CarreraDelSaberApp {
                     <div class="text-[10px] sm:text-[11px] font-semibold text-slate-400 leading-snug mt-0.5 line-clamp-2">${topic.subtitle}</div>
                 </div>
             `;
-
-            card.addEventListener('click', () => this.toggleLocalTopic(topic.id));
             grid.appendChild(card);
         });
 
-        // Actualizar contador visual interactivo: Seleccionadas: X / 5
         const counter = document.getElementById('local-topics-counter');
         if (counter) {
-            counter.textContent = `Seleccionadas: ${count} / 5`;
-            if (isReady) {
-                counter.className = 'text-xs font-black uppercase px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 tracking-wider shadow-xs';
-            } else {
-                counter.className = 'text-xs font-black uppercase px-3.5 py-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/50 tracking-wider shadow-xs';
-            }
+            counter.textContent = '5 Categorías Activas';
+            counter.className = 'text-xs font-black uppercase px-3.5 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 tracking-wider shadow-xs';
         }
 
-        // Habilitar / deshabilitar botón Comenzar según exactamente 5 temáticas
         const startBtn = document.getElementById('btn-start-game');
         const startLabel = document.getElementById('btn-start-game-label');
         const startHint = document.getElementById('start-game-hint');
         if (startBtn) {
-            startBtn.disabled = !isReady;
-            if (isReady) {
-                startBtn.classList.remove('opacity-50', 'cursor-not-allowed', 'grayscale');
-                startBtn.classList.add('cursor-pointer', 'hover:scale-[1.01]');
-                if (startLabel) startLabel.textContent = '¡Comenzar el Desafío!';
-                if (startHint) startHint.textContent = 'Tablero oficial de 26 casilleros con tus 5 temáticas populares listas para jugar.';
-            } else {
-                startBtn.classList.add('opacity-50', 'cursor-not-allowed', 'grayscale');
-                startBtn.classList.remove('cursor-pointer', 'hover:scale-[1.01]');
-                const missing = 5 - count;
-                if (startLabel) startLabel.textContent = `Elegí ${missing} temática${missing === 1 ? '' : 's'} más (${count}/5)`;
-                if (startHint) startHint.textContent = 'Seleccioná exactamente 5 temáticas arriba para habilitar el tablero.';
-            }
+            startBtn.disabled = false;
+            startBtn.classList.remove('opacity-50', 'cursor-not-allowed', 'grayscale');
+            startBtn.classList.add('cursor-pointer', 'hover:scale-[1.01]');
+            if (startLabel) startLabel.textContent = '¡Comenzar Trivia Fana!';
+            if (startHint) startHint.textContent = 'Tablero oficial de 26 casilleros listo para demostrar quién sabe más de su club.';
         }
     }
 
@@ -599,7 +612,7 @@ class CarreraDelSaberApp {
                 }
                 const regTag = document.getElementById('registered-badge-tag');
                 if (regTag) {
-                    regTag.textContent = `${this.playerCount} Registrados`;
+                    regTag.textContent = `${this.playerCount} HINCHAS`;
                 }
                 const sideCount = document.getElementById('sidebar-players-count');
                 if (sideCount) {
@@ -836,7 +849,7 @@ class CarreraDelSaberApp {
             }
             if (whatsappBtn) {
                 const text = encodeURIComponent(
-                    `¡Hola! ⚡🎲 Te invito a jugar a Desafío Pop, la trivia interactiva de fútbol, F1, música, cine, gaming y mucho más.\n\nJugá gratis acá:\n${url}`
+                    `¡Hola! ⚽🎲 Te invito a jugar a Trivia Fana, la trivia futbolera por clubes para demostrar quién es más hincha.\n\nJugá gratis acá:\n${url}`
                 );
                 whatsappBtn.href = `https://api.whatsapp.com/send?text=${text}`;
             }
@@ -896,8 +909,8 @@ class CarreraDelSaberApp {
                 nativeShareBtn.addEventListener('click', async () => {
                     try {
                         await navigator.share({
-                            title: 'Desafío Pop',
-                            text: '¡Trivia interactiva de cultura pop, deportes, cine, música y gaming!',
+                            title: 'Trivia Fana',
+                            text: '¡Trivia futbolera por clubes para demostrar quién es más hincha!',
                             url: getGameUrl()
                         });
                     } catch (e) {
@@ -913,12 +926,12 @@ class CarreraDelSaberApp {
     updateGradeLabels() {
         const gradePill = document.getElementById('header-grade-pill');
         if (gradePill) {
-            gradePill.textContent = `${this.selectedTopics.length} TEMÁTICAS`;
+            gradePill.textContent = `${this.selectedTopics.length} CATEGORÍAS`;
         }
 
         const winnerSub = document.getElementById('winner-grade-sub');
         if (winnerSub) {
-            winnerSub.textContent = '¡Conquistó las temáticas de Desafío Pop!';
+            winnerSub.textContent = '¡Conquistó el tablero de Trivia Fana!';
         }
 
         this.updateSetupSubjectsPreview();
@@ -1020,92 +1033,109 @@ class CarreraDelSaberApp {
         const container = document.getElementById('players-config-list');
         if (!container) return;
 
+        const clubsAvailable = (typeof CLUBS_LIST !== 'undefined' && CLUBS_LIST.length > 0) ? CLUBS_LIST : [];
+        const defaultClubIds = clubsAvailable.map(c => c.id);
+
         const defaultTeams = [
-            { name: "Equipo Rayo", avatar: "⚡" },
-            { name: "Los Cracks", avatar: "🔥" },
-            { name: "Team Nova", avatar: "🚀" },
-            { name: "Squad Pop", avatar: "👑" }
+            { name: "La Banda", clubId: defaultClubIds[0] || 'boca' },
+            { name: "Los Millos", clubId: defaultClubIds[1] || 'river' },
+            { name: "Los Diablos", clubId: defaultClubIds[2] || 'independiente' },
+            { name: "La Acade", clubId: defaultClubIds[3] || 'racing' }
         ];
 
         const defaultIndividuals = [
-            { name: "Ger", avatar: "😎" },
-            { name: "Cami", avatar: "🎸" },
-            { name: "Santi", avatar: "🔥" },
-            { name: "Valen", avatar: "👑" }
+            { name: "Ger", clubId: defaultClubIds[0] || 'boca' },
+            { name: "Cami", clubId: defaultClubIds[1] || 'river' },
+            { name: "Santi", clubId: defaultClubIds[2] || 'independiente' },
+            { name: "Valen", clubId: defaultClubIds[3] || 'racing' }
         ];
 
         const defaults = this.mode === 'teams' ? defaultTeams : defaultIndividuals;
 
-        // Inicializar o ajustar array this.playerAvatars si cambió el conteo o el modo
-        if (!this.playerAvatars) this.playerAvatars = [];
-        while (this.playerAvatars.length < this.playerCount) {
-            const idx = this.playerAvatars.length;
-            const defEmoji = defaults[idx % defaults.length].avatar;
-            this.playerAvatars.push(getAvatarMetadata(defEmoji));
+        if (!this.playerClubs) this.playerClubs = [];
+        while (this.playerClubs.length < this.playerCount) {
+            const idx = this.playerClubs.length;
+            this.playerClubs.push(defaults[idx % defaults.length].clubId);
         }
 
-        // Preservar nombres que el usuario ya haya tipeado en los inputs
+        // Preservar nombres tipeados en los inputs
         const currentNames = [];
         for (let i = 0; i < this.playerCount; i++) {
             const inp = document.getElementById(`player-input-${i}`);
             currentNames.push(inp && inp.value.trim() ? inp.value.trim() : defaults[i % defaults.length].name);
         }
 
+        const activeClubIds = this.playerClubs.slice(0, this.playerCount);
         container.innerHTML = '';
 
         for (let i = 0; i < this.playerCount; i++) {
-            const avatarObj = this.playerAvatars[i];
+            const resolved = this.resolvePlayerClubData(i, activeClubIds[i], activeClubIds);
+            const club = resolved ? resolved.club : null;
+            const kit = resolved ? resolved.kit : null;
             const playerName = currentNames[i];
+
+            const crestHtml = club ? club.crestSvg : '⚽';
+            const kitLabel = kit ? kit.label : 'Titular';
+            const ringHex = kit && kit.playerRing ? kit.playerRing.ringHex : '#38bdf8';
+            const slotLabel = kit && kit.playerRing ? kit.playerRing.slotLabel : `J${i + 1}`;
+            const kitBg = kit ? kit.gradient : 'linear-gradient(135deg,#1e293b,#0f172a)';
 
             const row = document.createElement('div');
             row.className = 'flex flex-col gap-1.5 bg-slate-50 p-2 sm:p-2.5 rounded-2xl border border-slate-200/80 shadow-xs focus-within:ring-2 focus-within:ring-blue-500 transition-all';
             row.innerHTML = `
                 <div class="flex items-center gap-2.5">
-                    <button type="button" class="avatar-select-btn w-11 h-11 rounded-xl ${avatarObj.bg} border-2 ${avatarObj.border} hover:scale-105 active:scale-95 transition-transform flex items-center justify-center text-xl shrink-0 shadow-xs cursor-pointer relative group" data-player-index="${i}" title="Tocá para cambiar avatar de ${playerName}">
-                        <span id="player-avatar-icon-${i}">${avatarObj.emoji}</span>
-                        <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-white border border-slate-300 flex items-center justify-center text-[9px] text-slate-600 shadow-2xs group-hover:bg-blue-600 group-hover:text-white transition-colors">✏️</span>
+                    <button type="button" class="club-select-btn w-12 h-12 rounded-xl p-1.5 hover:scale-105 active:scale-95 transition-transform flex items-center justify-center shrink-0 shadow-sm cursor-pointer relative group" style="background: ${kitBg}; border: 2.5px solid ${ringHex};" data-player-index="${i}" title="Tocá para elegir el club de ${playerName}">
+                        <span class="w-8 h-8 flex items-center justify-center">${crestHtml}</span>
+                        <span class="absolute -top-1.5 -left-1.5 px-1.5 py-0.2 rounded-full text-[9px] font-black text-slate-950 shadow-xs" style="background:${ringHex};">${slotLabel}</span>
                     </button>
-                    <div class="flex-1 min-w-0">
+                    <div class="flex-1 min-w-0 flex flex-col gap-1">
                         <input type="text" id="player-input-${i}" class="w-full bg-white px-3 py-1.5 rounded-xl font-bold text-sm text-slate-800 border border-slate-200 focus:outline-none shadow-inner" 
                                value="${playerName}" maxlength="24" 
-                               placeholder="Nombre de ${this.mode === 'teams' ? 'equipo' : 'jugador'}">
+                               placeholder="Nombre de ${this.mode === 'teams' ? 'equipo' : 'hincha'}">
+                        <div class="flex items-center gap-1.5 flex-wrap px-0.5">
+                            <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full shadow-2xs" style="background:${kitBg}; color:${kit ? kit.textColor : '#fff'}; border: 1px solid ${club ? club.colors.cardBorder : '#334155'};">
+                                ${club ? club.name : 'Club'} · ${kitLabel}
+                            </span>
+                        </div>
                     </div>
-                    <button type="button" class="btn-toggle-avatar-picker text-xs font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2.5 py-1.5 rounded-xl transition-colors cursor-pointer shrink-0 flex items-center gap-1" data-player-index="${i}">
-                        <span>Elegir</span>
+                    <button type="button" class="btn-toggle-club-picker text-xs font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2.5 py-1.5 rounded-xl transition-colors cursor-pointer shrink-0 flex items-center gap-1" data-player-index="${i}">
+                        <span>Club</span>
                         <span class="text-[10px]">▾</span>
                     </button>
-                    <div class="hidden sm:flex items-center pr-1 text-slate-400">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span class="text-[10px] font-extrabold ml-1 uppercase text-emerald-700">Listo</span>
-                    </div>
                 </div>
 
-                <!-- Selector de Avatares desplegable (16 personajes) -->
-                <div id="avatar-drawer-${i}" class="hidden flex-col gap-2 pt-2.5 pb-1 px-1 border-t border-slate-200/80 mt-1 animate-fadeIn">
+                <!-- Selector de Clubes desplegable -->
+                <div id="club-drawer-${i}" class="hidden flex-col gap-2 pt-2.5 pb-1 px-1 border-t border-slate-200/80 mt-1 animate-fadeIn">
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-black uppercase tracking-wider text-slate-600">Elegí tu avatar favorito:</span>
-                        <button type="button" class="btn-close-avatar-drawer text-[11px] text-slate-400 hover:text-slate-600 font-bold px-1.5 py-0.5 rounded cursor-pointer" data-player-index="${i}">✕ Cerrar</button>
+                        <span class="text-[11px] font-black uppercase tracking-wider text-slate-600">Elegí tu club (se asigna Titular / Suplente / Alt. si se repite):</span>
+                        <button type="button" class="btn-close-club-drawer text-[11px] text-slate-400 hover:text-slate-600 font-bold px-1.5 py-0.5 rounded cursor-pointer" data-player-index="${i}">✕ Cerrar</button>
                     </div>
-                    <div class="grid grid-cols-8 gap-1.5 sm:gap-2">
-                        ${AVAILABLE_AVATARS.map(av => `
-                            <button type="button" class="avatar-option-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl ${av.bg} border ${av.border} ${av.emoji === avatarObj.emoji ? 'ring-2 ring-blue-600 scale-105 shadow-sm' : 'hover:scale-110 opacity-90 hover:opacity-100'} flex items-center justify-center text-lg sm:text-xl transition-all cursor-pointer" data-player-index="${i}" data-emoji="${av.emoji}" title="${av.name}">
-                                ${av.emoji}
-                            </button>
-                        `).join('')}
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2">
+                        ${clubsAvailable.map(c => {
+                            const isSelected = club && c.id === club.id;
+                            return `
+                                <button type="button" class="club-option-btn p-2 rounded-xl border-2 ${isSelected ? 'ring-2 ring-blue-600 border-blue-600 bg-blue-50/70 scale-[1.02] shadow-sm' : 'border-slate-200 bg-white hover:border-slate-400'} flex items-center gap-2 transition-all cursor-pointer text-left" data-player-index="${i}" data-club-id="${c.id}">
+                                    <span class="w-7 h-7 shrink-0 flex items-center justify-center">${c.crestSvg}</span>
+                                    <div class="min-w-0">
+                                        <div class="text-xs font-black text-slate-800 truncate">${c.shortName}</div>
+                                        <div class="h-1.5 w-8 rounded-full mt-0.5" style="background: ${c.colors.gradient};"></div>
+                                    </div>
+                                </button>
+                            `;
+                        }).join('')}
                     </div>
                 </div>
             `;
             container.appendChild(row);
         }
 
-        // Delegar eventos para abrir y cerrar el selector de avatares
-        container.querySelectorAll('.avatar-select-btn, .btn-toggle-avatar-picker').forEach(btn => {
+        container.querySelectorAll('.club-select-btn, .btn-toggle-club-picker').forEach(btn => {
             btn.addEventListener('click', () => {
                 const idx = btn.dataset.playerIndex;
-                const drawer = document.getElementById(`avatar-drawer-${idx}`);
+                const drawer = document.getElementById(`club-drawer-${idx}`);
                 if (drawer) {
                     const isClosed = drawer.classList.contains('hidden');
-                    container.querySelectorAll('[id^="avatar-drawer-"]').forEach(d => {
+                    container.querySelectorAll('[id^="club-drawer-"]').forEach(d => {
                         d.classList.add('hidden');
                         d.classList.remove('flex');
                     });
@@ -1117,10 +1147,10 @@ class CarreraDelSaberApp {
             });
         });
 
-        container.querySelectorAll('.btn-close-avatar-drawer').forEach(btn => {
+        container.querySelectorAll('.btn-close-club-drawer').forEach(btn => {
             btn.addEventListener('click', () => {
                 const idx = btn.dataset.playerIndex;
-                const drawer = document.getElementById(`avatar-drawer-${idx}`);
+                const drawer = document.getElementById(`club-drawer-${idx}`);
                 if (drawer) {
                     drawer.classList.add('hidden');
                     drawer.classList.remove('flex');
@@ -1128,40 +1158,13 @@ class CarreraDelSaberApp {
             });
         });
 
-        container.querySelectorAll('.avatar-option-btn').forEach(btn => {
+        container.querySelectorAll('.club-option-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const pIdx = parseInt(btn.dataset.playerIndex, 10);
-                const emoji = btn.dataset.emoji;
-                const meta = getAvatarMetadata(emoji);
-                this.playerAvatars[pIdx] = meta;
-
-                // Actualizar ícono y colores en el botón del jugador
-                const iconSpan = document.getElementById(`player-avatar-icon-${pIdx}`);
-                if (iconSpan) iconSpan.textContent = meta.emoji;
-
-                const avatarBtn = container.querySelector(`.avatar-select-btn[data-player-index="${pIdx}"]`);
-                if (avatarBtn) {
-                    avatarBtn.className = `avatar-select-btn w-11 h-11 rounded-xl ${meta.bg} border-2 ${meta.border} hover:scale-105 active:scale-95 transition-transform flex items-center justify-center text-xl shrink-0 shadow-xs cursor-pointer relative group`;
-                }
-
-                // Resaltar avatar elegido en el drawer
-                const drawer = document.getElementById(`avatar-drawer-${pIdx}`);
-                if (drawer) {
-                    drawer.querySelectorAll('.avatar-option-btn').forEach(b => {
-                        if (b.dataset.emoji === emoji) {
-                            b.classList.add('ring-2', 'ring-blue-600', 'scale-105', 'shadow-sm');
-                        } else {
-                            b.classList.remove('ring-2', 'ring-blue-600', 'scale-105', 'shadow-sm');
-                        }
-                    });
-
-                    setTimeout(() => {
-                        drawer.classList.add('hidden');
-                        drawer.classList.remove('flex');
-                    }, 180);
-                }
-
+                const clubId = btn.dataset.clubId;
+                this.playerClubs[pIdx] = clubId;
                 if (this.audio) this.audio.playClack(380, 0.04);
+                this.renderSetupPlayers();
             });
         });
     }
@@ -1280,25 +1283,31 @@ class CarreraDelSaberApp {
         }
 
         this.players = [];
-
-        const defaultTeams = ['⚡', '🔥', '🚀', '👑'];
-        const defaultIndividuals = ['😎', '🎸', '🔥', '👑'];
-        const defaults = this.mode === 'teams' ? defaultTeams : defaultIndividuals;
+        const activeClubIds = [];
+        for (let i = 0; i < this.playerCount; i++) {
+            const defaultId = (typeof CLUBS_LIST !== 'undefined' && CLUBS_LIST[i % CLUBS_LIST.length])
+                ? CLUBS_LIST[i % CLUBS_LIST.length].id
+                : 'boca';
+            activeClubIds.push((this.playerClubs && this.playerClubs[i]) ? this.playerClubs[i] : defaultId);
+        }
 
         for (let i = 0; i < this.playerCount; i++) {
             const input = document.getElementById(`player-input-${i}`);
             const name = input && input.value.trim() ? input.value.trim() : (this.mode === 'teams' ? `Equipo ${i + 1}` : `Jugador ${i + 1}`);
-            
-            const avatarObj = (this.playerAvatars && this.playerAvatars[i])
-                ? this.playerAvatars[i]
-                : getAvatarMetadata(defaults[i % defaults.length]);
+            const resolved = this.resolvePlayerClubData(i, activeClubIds[i], activeClubIds);
+            const club = resolved.club;
+            const kit = resolved.kit;
 
             this.players.push({
                 id: i,
                 name: name,
-                avatar: avatarObj.emoji,
-                avatarBg: `${avatarObj.bg} border-2 ${avatarObj.border}`,
-                tokenGradient: avatarObj.gradient,
+                clubId: club.id,
+                clubName: club.name,
+                clubShort: club.shortName,
+                clubCrestSvg: club.crestSvg,
+                clubColors: club.colors,
+                kit: kit,
+                avatar: '⚽',
                 position: 0,
                 badges: new Set(),
                 score: 0
@@ -1350,13 +1359,25 @@ class CarreraDelSaberApp {
 
         this.players.forEach((p, idx) => {
             const isActive = this.isOnline ? (idx === this.currentPlayerIndex) : (p.id === this.currentPlayerIndex);
+            const resolved = p.clubId ? this.resolvePlayerClubData(idx, p.clubId, this.players.map(pl => pl.clubId || 'boca')) : null;
+            const club = resolved ? resolved.club : null;
+            const kit = p.kit || (resolved ? resolved.kit : null);
+            const ringHex = kit && kit.playerRing ? kit.playerRing.ringHex : '#38bdf8';
+            const slotLabel = kit && kit.playerRing ? kit.playerRing.slotLabel : `J${idx + 1}`;
+            const crestHtml = p.clubCrestSvg || (club ? club.crestSvg : p.avatar || '⚽');
+            const kitBg = kit ? kit.gradient : 'linear-gradient(135deg,#1e293b,#0f172a)';
+            const clubSubtitle = club ? `${club.shortName} · ${kit ? kit.label : 'Titular'}` : 'Hincha';
 
             // 1. Desktop card matching Stitch Redesign (compact proportional)
             if (desktopContainer) {
                 const article = document.createElement('article');
                 article.className = isActive
-                    ? 'bg-gradient-to-r from-[#1e293b] via-[#1a2d48] to-[#1e293b] border-2 border-[#38bdf8] rounded-2xl p-3 sm:p-3.5 shadow-[0_0_20px_rgba(56,189,248,0.35)] relative transition-all ring-1 ring-[#38bdf8]/40'
+                    ? 'bg-gradient-to-r from-[#1e293b] via-[#1a2d48] to-[#1e293b] border-2 rounded-2xl p-3 sm:p-3.5 relative transition-all'
                     : 'bg-[#1e293b] border border-[#334155] rounded-2xl p-3 sm:p-3.5 shadow-md relative transition-all';
+                if (isActive) {
+                    article.style.borderColor = ringHex;
+                    article.style.boxShadow = `0 0 20px ${ringHex}44`;
+                }
 
                 let badgesHtml = '';
                 badgeKeys.forEach(k => {
@@ -1384,21 +1405,21 @@ class CarreraDelSaberApp {
 
                 article.innerHTML = `
                     <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-11 h-11 rounded-xl ${p.avatarBg || 'bg-slate-800'} border-2 ${isActive ? 'border-cyan-400 shadow-[0_0_10px_rgba(56,189,248,0.5)]' : 'border-slate-700'} flex items-center justify-center text-xl shadow-inner relative shrink-0">
-                                ${p.avatar}
-                                ${isActive ? '<span class="absolute -bottom-1 -right-1 text-xs">⭐</span>' : ''}
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-11 h-11 rounded-xl p-1.5 flex items-center justify-center shadow-inner relative shrink-0" style="background: ${kitBg}; border: 2px solid ${ringHex};">
+                                <span class="w-7 h-7 flex items-center justify-center">${crestHtml}</span>
+                                <span class="absolute -top-1.5 -left-1.5 px-1 rounded-full text-[8px] font-black text-slate-950 leading-tight" style="background:${ringHex};">${slotLabel}</span>
                             </div>
                             <div class="min-w-0">
                                 <h3 class="font-black text-white text-sm sm:text-base truncate max-w-[120px] leading-tight">${p.name}</h3>
-                                <p class="text-xs font-extrabold ${isActive ? 'text-sky-400' : 'text-slate-400'} leading-tight">
-                                    ${p.badges.size} / 5 Insignias
+                                <p class="text-[11px] font-extrabold leading-tight truncate" style="color: ${isActive ? ringHex : '#94a3b8'};">
+                                    ${clubSubtitle} · ${p.badges.size}/5
                                 </p>
                             </div>
                         </div>
                         <div class="flex flex-col items-end gap-1 shrink-0">
                             ${isActive ? `
-                            <span class="text-[9px] font-black tracking-wider bg-[#38bdf8] text-slate-950 px-2 py-0.5 rounded-full uppercase shadow-xs">TURNO</span>
+                            <span class="text-[9px] font-black tracking-wider text-slate-950 px-2 py-0.5 rounded-full uppercase shadow-xs" style="background:${ringHex};">TURNO</span>
                             ` : ''}
                             <span class="text-xs font-bold text-slate-400" id="player-tile-tag-${p.id}">
                                 Casilla #${p.position + 1}
@@ -1429,8 +1450,12 @@ class CarreraDelSaberApp {
             if (mobileContainer) {
                 const mobArticle = document.createElement('article');
                 mobArticle.className = isActive
-                    ? 'p-2 rounded-2xl border-2 border-[#38bdf8] bg-[#1e293b] shadow-[0_0_15px_rgba(56,189,248,0.3)] relative flex flex-col justify-between'
+                    ? 'p-2 rounded-2xl border-2 bg-[#1e293b] relative flex flex-col justify-between'
                     : 'p-2 rounded-2xl border border-[#334155] bg-[#1e293b] shadow-xs flex flex-col justify-between';
+                if (isActive) {
+                    mobArticle.style.borderColor = ringHex;
+                    mobArticle.style.boxShadow = `0 0 15px ${ringHex}40`;
+                }
 
                 let miniBadges = '';
                 badgeKeys.forEach(k => {
@@ -1446,16 +1471,16 @@ class CarreraDelSaberApp {
 
                 mobArticle.innerHTML = `
                     ${isActive ? `
-                    <div class="absolute -top-2 right-2 bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-black text-[9px] tracking-wider px-2 py-0.5 rounded-full uppercase turn-glow shadow-xs">
+                    <div class="absolute -top-2 right-2 text-slate-950 font-black text-[9px] tracking-wider px-2 py-0.5 rounded-full uppercase turn-glow shadow-xs" style="background:${ringHex};">
                         Turno
                     </div>` : ''}
                     <div class="flex items-center gap-1.5 mb-1">
-                        <div class="w-7 h-7 rounded-lg ${p.avatarBg || 'bg-slate-800'} flex items-center justify-center text-sm shrink-0 shadow-inner">
-                            ${p.avatar}
+                        <div class="w-7 h-7 rounded-lg p-1 flex items-center justify-center shrink-0 shadow-inner relative" style="background: ${kitBg}; border: 1.5px solid ${ringHex};">
+                            <span class="w-5 h-5 flex items-center justify-center">${crestHtml}</span>
                         </div>
                         <div class="min-w-0">
-                            <h3 class="font-extrabold text-[11px] text-white leading-none truncate">${p.name}</h3>
-                            <span class="text-[9px] ${isActive ? 'text-cyan-400 font-black' : 'text-slate-400 font-bold'}">Casilla #${p.position + 1}</span>
+                            <h3 class="font-extrabold text-[11px] text-white leading-none truncate">${slotLabel} · ${p.name}</h3>
+                            <span class="text-[9px] font-bold truncate block" style="color:${isActive ? ringHex : '#94a3b8'};">${club ? club.shortName : ''} · #${p.position + 1}</span>
                         </div>
                     </div>
                     <div class="flex items-center justify-between ${isActive ? 'bg-[#0f172a] border-cyan-500/40' : 'bg-[#0f172a]/70 border-[#334155]'} px-1 py-0.5 rounded-lg border text-[11px]">
@@ -1469,11 +1494,12 @@ class CarreraDelSaberApp {
 
     updateTurnDisplay() {
         const player = this.players[this.currentPlayerIndex];
+        const clubTag = player.clubShort ? `${player.clubShort} · ${player.kit ? player.kit.label : 'Titular'}` : (player.avatar || '⚽');
         const turnPill = document.getElementById('turnPill');
         if (turnPill) {
             turnPill.innerHTML = `
                 <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#38bdf8] animate-pulse"></span>
-                Es el turno de <span class="text-[#38bdf8] font-black">${player.name}</span> (${player.avatar})
+                Es el turno de <span class="text-[#38bdf8] font-black">${player.name}</span> <span class="text-[11px] text-slate-300 font-bold">(${clubTag})</span>
             `;
         }
 
@@ -1483,9 +1509,9 @@ class CarreraDelSaberApp {
         const helperMsg = document.getElementById('helperMessage');
         const helperIcon = document.getElementById('helperIcon');
         if (helperMsg) {
-            helperMsg.textContent = `Turno de ${player.name}. ¡Tirá el dado para avanzar por el tablero!`;
+            helperMsg.textContent = `Turno de ${player.name} (${clubTag}). ¡Tirá el dado para avanzar por el tablero!`;
         }
-        if (helperIcon) helperIcon.textContent = '🎯';
+        if (helperIcon) helperIcon.textContent = '⚽';
 
         this.renderScoreboard();
     }
@@ -1503,23 +1529,42 @@ class CarreraDelSaberApp {
             }
         }
 
-        // Colocar cada jugador en su casillero
-        this.players.forEach(p => {
+        // Colocar cada jugador en su casillero con identidad de club + kit (Titular/Suplente/Alt/Especial)
+        this.players.forEach((p, idx) => {
             const tileNum = p.position + 1;
             const slot = document.getElementById(`pawns-tile-${tileNum}`);
             if (slot) {
+                const isActive = this.isOnline ? (idx === this.currentPlayerIndex) : (p.id === this.currentPlayerIndex);
+                const resolved = p.clubId ? this.resolvePlayerClubData(idx, p.clubId, this.players.map(pl => pl.clubId || 'boca')) : null;
+                const kit = p.kit || (resolved ? resolved.kit : null);
+                const crestHtml = p.clubCrestSvg || (resolved && resolved.club ? resolved.club.crestSvg : '⚽');
+                const ringHex = kit && kit.playerRing ? kit.playerRing.ringHex : '#38bdf8';
+                const slotLabel = kit && kit.playerRing ? kit.playerRing.slotLabel : `J${idx + 1}`;
+                const kitBg = kit ? kit.stripeBg || kit.gradient : 'linear-gradient(135deg,#38bdf8,#0284c7)';
+                const textColor = kit ? kit.textColor : '#ffffff';
+
                 const token = document.createElement('div');
-                const isActive = p.id === this.currentPlayerIndex;
                 token.className = isActive
-                    ? `bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-900 text-[10px] font-black px-1 sm:px-2 py-0.5 rounded-full shadow-lg border border-white sm:border-2 flex items-center gap-0.5 sm:gap-1 token-bouncing z-30 ring-2 ring-yellow-400 select-none`
-                    : `bg-sky-400 text-slate-900 text-[10px] font-black px-1 sm:px-1.5 py-0.5 rounded-full shadow border border-white sm:border-2 flex items-center gap-0.5 select-none`;
-                token.innerHTML = `<span class="text-[10px] sm:text-xs leading-none">${p.avatar}</span><span class="hidden sm:inline">${p.name}</span>`;
-                token.title = `${p.name} (Casillero #${tileNum})`;
+                    ? `text-[10px] font-black px-1 sm:px-2 py-0.5 rounded-full shadow-lg flex items-center gap-1 token-bouncing z-30 select-none`
+                    : `text-[10px] font-black px-1 sm:px-1.5 py-0.5 rounded-full shadow flex items-center gap-1 select-none`;
+                token.style.background = kit && kit.gradient ? kit.gradient : '#0f172a';
+                token.style.color = textColor;
+                token.style.border = `2px solid ${ringHex}`;
+                if (isActive) {
+                    token.style.boxShadow = `0 0 12px ${ringHex}`;
+                }
+
+                token.innerHTML = `
+                    <span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full overflow-hidden flex items-center justify-center shrink-0 border border-white/60" style="background:${kitBg};">${crestHtml}</span>
+                    <span class="leading-none font-black">${slotLabel}</span>
+                    <span class="hidden sm:inline truncate max-w-[54px]">${p.name}</span>
+                `;
+                token.title = `${p.name} · ${p.clubName || 'Club'} (${kit ? kit.label : 'Titular'}) - Casillero #${tileNum}`;
                 slot.appendChild(token);
             }
         });
 
-        // Resaltar casillero del jugador actual con estilo Stitch
+        // Resaltar casillero del jugador actual
         if (this.players && this.players[this.currentPlayerIndex]) {
             const activePlayer = this.players[this.currentPlayerIndex];
             const activeTileNum = activePlayer.position + 1;
@@ -1620,9 +1665,10 @@ class CarreraDelSaberApp {
                 resultToast.classList.add('pop-in-toast');
             }
             if (turnPill) {
+                const clubTag = currPlayer.clubShort ? `${currPlayer.clubShort} · ${currPlayer.kit ? currPlayer.kit.label : 'Titular'}` : (currPlayer.avatar || '⚽');
                 turnPill.innerHTML = `
                     <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#38bdf8]"></span>
-                    Es el turno de <span class="text-[#38bdf8] font-black">${currPlayer.name}</span> (${currPlayer.avatar})
+                    Es el turno de <span class="text-[#38bdf8] font-black">${currPlayer.name}</span> <span class="text-[11px] text-slate-300 font-bold">(${clubTag})</span>
                 `;
             }
 
@@ -1756,21 +1802,33 @@ class CarreraDelSaberApp {
         this.updateDiceInteractivity();
         const player = this.players[this.currentPlayerIndex];
         const theme = this.getSubjectTheme(tile.cat);
+        const resolved = this.resolvePlayerClubData(
+            this.currentPlayerIndex,
+            player.clubId || 'boca',
+            this.players.map(pl => pl.clubId || 'boca')
+        );
+        const club = resolved ? resolved.club : null;
+        const kit = player.kit || (resolved ? resolved.kit : null);
 
-        // Filtrar preguntas del banco temático por categoría
-        let totalCategoryQuestions = QUESTIONS_DATA.filter(q => q.category === tile.cat);
+        // Filtrar preguntas EXCLUSIVAMENTE del club del jugador y categoría del casillero
+        const clubId = club ? club.id : (player.clubId || 'boca');
+        let totalCategoryQuestions = QUESTIONS_DATA.filter(q => q.club === clubId && q.category === tile.cat);
 
-        // Fallback seguro si no hubiera preguntas en esa categoría
+        // Fallback seguro dentro del MISMO club si se agotara la categoría
+        if (totalCategoryQuestions.length === 0) {
+            totalCategoryQuestions = QUESTIONS_DATA.filter(q => q.club === clubId);
+        }
         if (totalCategoryQuestions.length === 0) {
             totalCategoryQuestions = [...QUESTIONS_DATA];
         }
 
-        let availableQuestions = totalCategoryQuestions.filter(q => 
-            !this.usedQuestions.has(q.id || q.question)
-        );
-
+        // Preferir preguntas no vistas globalmente; luego no vistas por este jugador; por último reiniciar para este jugador
+        let availableQuestions = totalCategoryQuestions.filter(q => !this.usedQuestions.has(q.id || q.question));
         if (availableQuestions.length === 0) {
-            totalCategoryQuestions.forEach(q => this.usedQuestions.delete(q.id || q.question));
+            availableQuestions = totalCategoryQuestions.filter(q => !this.usedQuestions.has(`${player.id}::${q.id || q.question}`));
+        }
+        if (availableQuestions.length === 0) {
+            totalCategoryQuestions.forEach(q => this.usedQuestions.delete(`${player.id}::${q.id || q.question}`));
             availableQuestions = [...totalCategoryQuestions];
         }
 
@@ -1778,13 +1836,35 @@ class CarreraDelSaberApp {
         const question = availableQuestions[randomIndex];
 
         this.usedQuestions.add(question.id || question.question);
+        this.usedQuestions.add(`${player.id}::${question.id || question.question}`);
         this.currentQuestion = question;
 
         const remainingCount = availableQuestions.length - 1;
 
-        // Header del modal
+        // Identidad visual dinámica del club en la tarjeta de pregunta
+        const modalCard = document.getElementById('question-modal-card');
+        if (modalCard && club) {
+            modalCard.style.borderColor = club.colors.cardBorder;
+            modalCard.style.boxShadow = `0 20px 55px ${club.colors.primary}66`;
+        }
+
         const modalHeader = document.getElementById('modal-header');
-        if (modalHeader && theme) modalHeader.style.backgroundColor = theme.headerBg;
+        if (modalHeader && club) {
+            modalHeader.style.background = club.colors.gradient;
+            modalHeader.style.color = club.colors.textOnPrimary || '#ffffff';
+        } else if (modalHeader && theme) {
+            modalHeader.style.backgroundColor = theme.headerBg;
+        }
+
+        const clubCrestEl = document.getElementById('q-club-crest');
+        if (clubCrestEl) {
+            clubCrestEl.innerHTML = club ? club.crestSvg : '⚽';
+        }
+
+        const clubBadgeEl = document.getElementById('q-club-badge');
+        if (clubBadgeEl && club) {
+            clubBadgeEl.textContent = `${club.name} · ${kit ? kit.label : 'Titular'}`;
+        }
 
         const catIcon = document.getElementById('q-category-icon');
         if (catIcon) catIcon.textContent = theme ? theme.emoji : tile.icon;
@@ -1804,11 +1884,42 @@ class CarreraDelSaberApp {
         }
 
         const turnTag = document.getElementById('q-player-turn');
-        if (turnTag) turnTag.innerHTML = `Turno de: <strong>${player.avatar} ${player.name}</strong>`;
+        if (turnTag) {
+            const clubShort = club ? club.shortName : 'Hincha';
+            turnTag.innerHTML = `Turno de: <strong class="text-white">${player.name}</strong> <span class="text-slate-400">(${clubShort} · ${kit ? kit.label : 'Titular'})</span>`;
+        }
+
+        // Badge de dificultad etiquetada (al azar)
+        const diffBadge = document.getElementById('q-difficulty-badge');
+        if (diffBadge) {
+            const diffKey = question.difficulty || 'media';
+            const diffMeta = (typeof FANA_DIFFICULTIES !== 'undefined' && FANA_DIFFICULTIES[diffKey])
+                ? FANA_DIFFICULTIES[diffKey]
+                : { label: 'Media', badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-400/50' };
+            diffBadge.textContent = diffMeta.label;
+            diffBadge.className = `px-2 py-0.5 rounded-full border text-[10px] font-black uppercase tracking-wider ${diffMeta.badgeClass}`;
+        }
 
         const gradeTag = document.getElementById('q-grade-tag');
         if (gradeTag) {
-            gradeTag.textContent = `Desafío Pop · ${remainingCount} restantes`;
+            gradeTag.textContent = `${club ? club.shortName : 'Trivia Fana'} · ${remainingCount} disp.`;
+        }
+
+        // Soporte opcional de imagen (media)
+        const mediaContainer = document.getElementById('q-media-container');
+        const mediaImg = document.getElementById('q-media-img');
+        if (mediaContainer && mediaImg) {
+            if (question.media && question.media.type === 'image' && question.media.src) {
+                mediaImg.src = question.media.src;
+                mediaImg.alt = question.media.alt || 'Imagen de referencia';
+                mediaContainer.classList.remove('hidden');
+                mediaContainer.classList.add('flex');
+            } else {
+                mediaImg.removeAttribute('src');
+                mediaImg.alt = '';
+                mediaContainer.classList.add('hidden');
+                mediaContainer.classList.remove('flex');
+            }
         }
 
         const questionText = document.getElementById('question-text');
@@ -1972,11 +2083,11 @@ class CarreraDelSaberApp {
         const feedbackBox = document.getElementById('feedback-box');
         const feedbackTitle = document.getElementById('feedback-title');
         const feedbackExp = document.getElementById('feedback-explanation');
+        let wonMedal = false;
 
         if (feedbackBox) {
             feedbackBox.classList.remove('hidden');
 
-            let wonMedal = false;
             if (isCorrect) {
                 this.audio.playCorrect();
                 const prevScore = player.score;
@@ -2106,10 +2217,23 @@ class CarreraDelSaberApp {
         this.confetti.fire();
 
         const winnerAvatar = document.getElementById('winner-avatar');
-        if (winnerAvatar) winnerAvatar.textContent = player.avatar;
+        if (winnerAvatar) {
+            winnerAvatar.innerHTML = player.clubCrestSvg || player.avatar || '🏆';
+        }
 
         const winnerName = document.getElementById('winner-name');
         if (winnerName) winnerName.textContent = player.name;
+
+        const winnerClubBadge = document.getElementById('winner-club-badge');
+        if (winnerClubBadge) {
+            winnerClubBadge.textContent = player.clubName
+                ? `${player.clubName} · ${player.kit ? player.kit.label : 'Titular'}`
+                : 'Campeón de Trivia Fana';
+            if (player.clubColors) {
+                winnerClubBadge.style.background = player.clubColors.gradient;
+                winnerClubBadge.style.color = player.clubColors.textOnPrimary || '#ffffff';
+            }
+        }
 
         const badgesContainer = document.getElementById('winner-badges-show');
         if (badgesContainer) {
@@ -2144,8 +2268,12 @@ class CarreraDelSaberApp {
     // =========================================================================
     // MODO ESPECTADOR EN VIVO (ONLINE MULTIPLAYER REAL-TIME)
     // =========================================================================
-    showRemoteRoll(rollerId, diceValue) {
+    showRemoteRoll(rollerId, diceValue, startPosition = null) {
         const roller = this.players.find(p => p.id === rollerId) || this.players[this.currentPlayerIndex];
+        if (typeof startPosition === 'number' && !this.isMoving) {
+            roller.position = startPosition;
+            this.updatePawnPositions();
+        }
         const turnPill = document.getElementById('turnPill');
         const helperMsg = document.getElementById('helperMessage');
         const resultToast = document.getElementById('resultFloatingToast') || document.getElementById('resultToast');
@@ -2190,9 +2318,10 @@ class CarreraDelSaberApp {
                 resultToast.classList.add('pop-in-toast');
             }
             if (turnPill) {
+                const clubTag = roller.clubShort ? `${roller.clubShort} · ${roller.kit ? roller.kit.label : 'Titular'}` : (roller.avatar || '⚽');
                 turnPill.innerHTML = `
                     <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#38bdf8]"></span>
-                    Es el turno de <span class="text-[#38bdf8] font-black">${roller.name}</span> (${roller.avatar})
+                    Es el turno de <span class="text-[#38bdf8] font-black">${roller.name}</span> <span class="text-[11px] text-slate-300 font-bold">(${clubTag})</span>
                 `;
             }
 
@@ -2242,19 +2371,60 @@ class CarreraDelSaberApp {
         this.updateDiceInteractivity();
         const hud = document.getElementById('spectator-hud');
         if (!hud) return;
+
+        const club = (typeof getClubById === 'function' && qData.clubId) ? getClubById(qData.clubId) : null;
+        if (club) {
+            hud.style.borderColor = club.colors.cardBorder;
+            hud.style.boxShadow = `0 18px 45px ${club.colors.primary}66`;
+        } else {
+            hud.style.borderColor = '';
+            hud.style.boxShadow = '';
+        }
+
         hud.classList.remove('hidden');
         hud.classList.add('flex');
 
         const title = document.getElementById('spectator-hud-title');
         const cat = document.getElementById('spectator-hud-category');
+        const diffEl = document.getElementById('spectator-hud-difficulty');
+        const mediaWrap = document.getElementById('spectator-hud-media');
+        const mediaImg = document.getElementById('spectator-hud-media-img');
         const qText = document.getElementById('spectator-hud-question');
         const status = document.getElementById('spectator-hud-status');
 
-        if (title) title.textContent = `EN VIVO · TURNO DE ${qData.playerName.toUpperCase()}`;
-        if (cat) cat.textContent = `${qData.categoryIcon || '📚'} ${qData.categoryLabel}`;
+        const clubTag = qData.clubName ? `${qData.clubName}${qData.kitLabel ? ' · ' + qData.kitLabel : ''}` : '';
+        if (title) title.textContent = `EN VIVO · ${qData.playerName.toUpperCase()}${clubTag ? ' (' + clubTag + ')' : ''}`;
+        if (cat) cat.textContent = `${qData.categoryIcon || '⚽'} ${qData.categoryLabel}`;
+
+        if (diffEl) {
+            const diffKey = qData.difficulty || 'media';
+            const diffMeta = (typeof FANA_DIFFICULTIES !== 'undefined' && FANA_DIFFICULTIES[diffKey])
+                ? FANA_DIFFICULTIES[diffKey]
+                : null;
+            if (diffMeta) {
+                diffEl.textContent = diffMeta.label;
+                diffEl.className = `px-2 py-0.5 rounded-full border text-[10px] font-black uppercase ${diffMeta.badgeClass}`;
+            } else {
+                diffEl.classList.add('hidden');
+            }
+        }
+
+        if (mediaWrap && mediaImg) {
+            if (qData.media && qData.media.type === 'image' && qData.media.src) {
+                mediaImg.src = qData.media.src;
+                mediaImg.alt = qData.media.alt || 'Imagen de pregunta';
+                mediaWrap.classList.remove('hidden');
+                mediaWrap.classList.add('flex');
+            } else {
+                mediaImg.removeAttribute('src');
+                mediaWrap.classList.add('hidden');
+                mediaWrap.classList.remove('flex');
+            }
+        }
+
         if (qText) qText.textContent = `"${qData.questionText}"`;
         if (status) {
-            status.innerHTML = `<span class="flex items-center gap-1.5"><span class="animate-spin text-indigo-600">⏳</span> <span>${qData.playerName} está pensando la respuesta...</span></span>`;
+            status.innerHTML = `<span class="flex items-center gap-1.5"><span class="animate-spin text-indigo-400">⏳</span> <span>${qData.playerName} está pensando la respuesta...</span></span>`;
         }
 
         const helperMsg = document.getElementById('helperMessage');
@@ -2300,6 +2470,15 @@ class CarreraDelSaberApp {
         if (hud) {
             hud.classList.add('hidden');
             hud.classList.remove('flex');
+            hud.style.borderColor = '';
+            hud.style.boxShadow = '';
+        }
+        const mediaWrap = document.getElementById('spectator-hud-media');
+        const mediaImg = document.getElementById('spectator-hud-media-img');
+        if (mediaWrap && mediaImg) {
+            mediaImg.removeAttribute('src');
+            mediaWrap.classList.add('hidden');
+            mediaWrap.classList.remove('flex');
         }
     }
 
@@ -2329,7 +2508,7 @@ class CarreraDelSaberApp {
                     <span class="w-10 h-10 rounded-xl text-white flex items-center justify-center text-xl shadow-xs group-hover:scale-105 transition-transform shrink-0" style="background: linear-gradient(135deg, ${theme.gradientFrom}, ${theme.gradientTo});">${theme.emoji}</span>
                     <div class="flex flex-col min-w-0">
                         <span class="font-black text-slate-800 text-sm truncate">${theme.name}</span>
-                        <span class="text-[10px] font-bold text-slate-500 truncate">${theme.subtitle || 'Temática en juego'}</span>
+                        <span class="text-[10px] font-bold text-slate-500 truncate">${theme.subtitle || 'Categoría de tu club'}</span>
                     </div>
                 `;
                 btn.onclick = () => {
